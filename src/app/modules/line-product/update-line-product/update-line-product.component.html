@@ -1,0 +1,105 @@
+<div class="card">
+    <div class="card-body">
+      <form
+        [formGroup]="updateFormLineProduct"
+        (ngSubmit)="onSubmitLineProduct()"
+      >
+        <div class="form-group">
+          <label for="nom">Ligne de produits</label>
+          <input
+            type="text"
+            class="form-control"
+            id="lineProduct"
+            placeholder=""
+            required
+            formControlName="lineProduct"
+          />
+          <div
+            class="alert alert-danger alert-sm"
+            role="alert"
+            *ngIf="
+              this.f.lineProduct.invalid &&
+              (this.f.lineProduct.dirty || this.f.lineProduct.touched)
+            "
+          >
+            <span class="alert-icon"
+              ><span class="sr-only">Danger</span></span
+            >
+            <p *ngIf="this.f.lineProduct.errors?.required">
+              Le champ ligne de produits est obligatoire.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="exampleFormControlSelect2">produits</label>
+          <select
+            class="custom-select"
+            id="perimeterLabel"
+            formControlName="perimeterLabel"
+          >
+            <option
+              *ngFor="let label of perimetersLabels"
+              [value]="label.id"
+            >
+              {{ label.perimeter_label }}
+            </option>
+          </select>
+          <div
+            class="alert alert-danger alert-sm"
+            role="alert"
+            *ngIf="
+              this.f.perimeterLabel.invalid &&
+              (this.f.perimeterLabel.dirty || this.f.perimeterLabel.touched)
+            "
+          >
+            <span class="alert-icon"
+              ><span class="sr-only">Danger</span></span
+            >
+            <p *ngIf="this.f.perimeterLabel.errors?.required">
+              Veuillez choisir le produit parmi la liste.
+            </p>
+          </div>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input
+            type="checkbox"
+            class="custom-control-input"
+            id="isActive"
+            name="isActive"
+            formControlName="isActive"
+          />
+          <label class="custom-control-label" for="isActive">Active</label>
+
+        </div>
+
+        <div class="alert alert-danger alert-sm" role="alert" *ngIf="error">
+          <span class="alert-icon"
+            ><span class="sr-only">Danger</span></span
+          >
+          <p>{{ error }}.</p>
+        </div>
+
+        <div class="align-center">
+         
+            <button
+            *ngIf="showButtonSubmit"
+              [disabled]="!updateFormLineProduct.valid"
+              type="submit"
+              class="btn btn-primary m-1"
+            >
+              Modifier
+            </button>
+     
+            <button *ngIf="showButtonLoading" class="btn btn-primary" type="button" disabled>
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span class="visually-hidden">Loading...</span>
+              </button>
+ 
+          <button (click)="goToViewListLineProduct($event)" class="btn btn-light">
+            Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>

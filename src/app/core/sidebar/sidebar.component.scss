@@ -1,0 +1,43 @@
+.sidebar {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    margin: 0 0 0 -42px;
+    box-shadow: inset 8px 0 0 rgb(0 0 0 / 10%);
+    min-height: calc(220vh - 49px);
+    padding-left: 20px;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+    font-size: small;
+  }
+  .nav-link {
+    display: flex;
+    padding: 0.625rem 1.25rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  ul.nav.flex-column {
+    margin-top: -50px;
+  }
+  .svg {
+    margin: 2px !important;
+  }
+  .accordion .card-header [aria-expanded=true] {
+    color: black;
+  }
+  .icon-small {
+    font-size: 12px;
+    padding-top: 6px;
+    padding-left: 5px;
+  }
+  .nav-item ul {
+    list-style: none;
+  }
+  

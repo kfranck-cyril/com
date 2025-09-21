@@ -1,0 +1,23 @@
+[
+  {
+    "id": 29,
+    "rule_name": "regle_Poste_Telephonique_<10k",
+    "active": true,
+    "product_line": 25 , 
+    "tag":"T1"
+  },
+  {
+    "id": 30,
+    "rule_name": "regle_Poste_Telephonique_10k<x<45k",
+    "active": true,
+    "product_line": 25,
+    "tag":"T1"
+  },
+  {
+    "id": 31,
+    "rule_name": "regle_Poste_Telephonique_>45k",
+    "active": true,
+    "product_line": 25,
+    "tag":""
+  }
+]

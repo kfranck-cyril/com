@@ -1,0 +1,57 @@
+<!--nav class="navbar navbar-dark bg-dark navbar-expand-md  supra">
+  <div class="container-fluid">
+    <div class="navbar-brand" >
+      <img class="mb-0" src="./assets/img/599px-Orange_logo.svg.png" alt="" width="80" height="80">
+      <span class="title">RANDOM<br><span style="font-size: 10px;">Version 1.0</span></span>
+      <button class="toggleIcon" (click)="menuToggled()" >☰</button>
+    </div>
+  
+    <ul class="navbar-nav">
+      <li class="nav-item" ngbDropdown display="dynamic" placement="bottom-right">
+        <a class="nav-link" tabindex="0" ngbDropdownToggle id="navbarDropdown3" role="button">
+          <span class="icon-user">{{userService.getUsernameInkeycloackService()}}</span>
+        </a>
+        <div ngbDropdownMenu aria-labelledby="navbarDropdown3" class="dropdown-menu">
+          <a ngbDropdownItem href="#" (click)="logout()">Se déconnecter</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav-->
+
+<header>
+  <nav class="navbar navbar-dark bg-dark navbar-expand-lg" aria-label="Random">
+    <div class="container-xxl">
+      <div style="order: -2; margin-right: 10px;margin-bottom: 0px;"> <button class="toggleIcon" (click)="menuToggled()" >☰</button> </div>
+      <div class="navbar-brand me-auto me-lg-4" style="margin-top: 0px !important; margin-bottom: 0px !important;">
+        <a class="stretched-link" href="#">
+          <img src="./assets/img/599px-Orange_logo.svg.png" style="width: 40px; height: auto;" alt="Random" loading="lazy">
+        </a>
+        <h4 class="title" style="font-size: 1.25rem !important; margin: 5px 20px; color:#fff !important;">
+          RANDOM 
+        </h4>
+        <span style="font-size: 10px;">Version 2025 1.0 preprod</span>
+      </div>
+      <!-- Navbar with links -->
+      <div id="global-header-1.1" class="navbar-collapse collapse me-lg-auto global-header-1">
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDarkDropdown" aria-controls="navbarNavDarkDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>  
+      <div id="navbarNavDarkDropdown">
+        <ul class="navbar-nav">
+          
+          <li class="nav-item" ngbDropdown display="dynamic" placement="bottom-right">
+            <a class="nav-link" tabindex="0" ngbDropdownToggle id="navbarDropdown3" role="button">
+              <span class="icon-user">{{userService.getUsernameInkeycloackService()}}</span>
+            </a>
+            <div ngbDropdownMenu aria-labelledby="navbarDropdown3" class="dropdown-menu">
+              <!--a ngbDropdownItem  [routerLink]="['/profil']">Profil</a-->
+              <a ngbDropdownItem href="#" (click)="logout()">Se déconnecter</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

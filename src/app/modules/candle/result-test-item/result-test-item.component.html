@@ -1,0 +1,21 @@
+<div [ngClass]="{'test_failed': testFail === true, 'test_sucess' : testFail == false  }" class="card br-ctl">
+    <div class="card-body">
+        <h5 class="card-title-test">{{ testName }}</h5>
+
+        <div *ngFor="let item of testStats" class="d-flex flex-column">
+
+            <div class="d-flex">
+                <span class=" mr-1">&#8226;</span> <span style="font-size: smaller;">{{item.TITLE}}</span>
+            </div>
+            <p style="font-size: xx-large;" *ngIf="item.VALUES" class="ml-3 font-weight-bold">{{item.VALUES?.toLocaleString() }}</p>
+            <p style="font-size: xx-large;" *ngIf="!item.VALUES" class="ml-3 font-weight-bold">0</p>
+
+        </div>
+
+        <div *ngIf="testStats.length === 0">
+            Aucune donnée
+        </div>
+
+        <button (click)="goToPageControlTest(testId)"  *ngIf="testStats.length !== 0" type="button" class="btn btn-info btn-sm rounded-lg px-3 float-right">Voir plus</button>
+    </div>
+</div>

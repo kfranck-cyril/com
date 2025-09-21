@@ -1,0 +1,21 @@
+<div class="card controle-item br-ctl" [class]= "testsFailed == 0 ? 'success' : 'failed'">
+    <div class="card-body">
+        
+      <div class="row">
+        <div class="col">
+            <div class="controle-item-title">{{cname}}</div>
+            <div class="controle-item-ref"><strong>Ref : </strong>{{ref}}</div>
+            <div class="controle-item-misajour"><strong>Mis à jour : </strong>{{misajour}}</div>
+            <div class="controle-item-tests">
+                <span class="tests-failed">{{testsFailed}}</span> / <span class="tests-total">{{testsTotal}}</span><br>
+                tests échoués
+            </div>
+        </div>
+        <div class="col" style="padding-left:0;padding-right: 0; text-align: center;">
+            <highcharts-chart class="controle-item-chart" [Highcharts]="HighchartsControle" [options]="chartControleOptions" style="width: 100%; height: 150px;display: block;margin:0;"></highcharts-chart>
+            <button (click)="goToPageControl(cid)" style="text-align: center;" type="button" class="btn btn-info btn-sm rounded-lg">Voir plus</button>
+            
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,68 @@
+<div class="container-fluid">
+  <div class="content" style="text-align: center;">
+    <h1 >Bienvenue sur RANDOM</h1>
+    <h6 class="card-subtitle mb-2 text-muted">Que voulez-vous faire aujourd'hui ?</h6>
+
+  </div>
+  <div class="row mt-3">
+    <div class="col-4">
+      <div  [ngClass]="{'deactive': !userService.canAccessTheCommissionModule()}" class="card h-90" >
+        
+        <div class="card-icon comm">
+          <img alt="rd_title_page_bg_1" src="../../../../assets/img/rd_title_page_bg_1.png" class="card-img-top">
+          <img alt="d_title_page_bg_2" src="../../../../assets/img/rd_title_page_bg_2.png" class="card-img-top"><br>
+          <img alt="rd_title_page_bg_3" src="../../../../assets/img/rd_title_page_bg_3.png" class="card-img-top">
+          <img alt="rd_title_page_bg_5" src="../../../../assets/img/rd_title_page_bg_5.png" class="card-img-top">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Commission</h5>
+          <p class="card-text fw-bold mb-4">Ce module vous permet de créer des lignes de produits et configurer leurs règles de commission.</p>
+        </div>
+        <div class="card-footer">
+          <a routerLink="/data-source/list" class="btn btn-primary">Entrer dans le module</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div [ngClass]="{'deactive': !userService.canAccessTheHomologationModule()}"  class="card h-90">
+        
+        <div class="card-icon hmlg">
+          <img alt="rd_title_page_bg_1" src="../../../../assets/img/rd_title_page_bg_1.png" class="card-img-top">
+          <img alt="d_title_page_bg_2" src="../../../../assets/img/rd_title_page_bg_2.png" class="card-img-top"><br>
+          <img alt="rd_title_page_bg_3" src="../../../../assets/img/rd_title_page_bg_3.png" class="card-img-top">
+          <img alt="rd_title_page_bg_5" src="../../../../assets/img/rd_title_page_bg_5.png" class="card-img-top">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Homologation</h5>
+          <p class="card-text fw-bold mb-4">Ce module vous permet de comparer et mettre à jour les données de recrutement des clients Orange des bases de données Nomad et ID Base.
+          </p>  
+        </div>
+        <div class="card-footer">
+          <a routerLink="/homologation-dxc/dashboard" class="btn btn-primary">Entrer dans le module</a>
+        </div>  
+      </div>
+    </div>
+    <div class="col-4">
+      <div [ngClass]="{'deactive': !userService.canAccessTheCandleModule()}"  class="card h-90">
+        
+        <div class="card-icon candle">
+          <img alt="rd_title_page_bg_1" src="../../../../assets/img/rd_title_page_bg_1.png" class="card-img-top">
+          <img alt="d_title_page_bg_2" src="../../../../assets/img/rd_title_page_bg_2.png" class="card-img-top"><br>
+          <img alt="rd_title_page_bg_3" src="../../../../assets/img/rd_title_page_bg_3.png" class="card-img-top">
+          <img alt="rd_title_page_bg_5" src="../../../../assets/img/rd_title_page_bg_5.png" class="card-img-top">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Candle</h5>
+          <p class="card-text fw-bold mb-4">Ce module permet l'automatisation des contrôles, le reporting et l'extraction de données à la demande pour les besoins des analystes FRA, de la Sécurité et du Contrôle Interne.</p>
+        </div>
+        <div class="card-footer">
+          <a routerLink="/candle/dashboard" class="btn btn-primary">Entrer dans le module</a>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+</div>
+
+
+

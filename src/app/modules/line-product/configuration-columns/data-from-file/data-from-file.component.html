@@ -1,0 +1,153 @@
+<div
+class="card">
+<div class="card-header"> Données provenant d’un fichier</div>
+<div class="card-body">
+  <form
+    [formGroup]="formFromFile"
+    (ngSubmit)="onSubmitFromFile()"
+  >
+    <div
+      class="alert alert-danger alert-sm"
+      role="alert"
+      *ngIf="error"
+    >
+      <span class="alert-icon"
+        ><span class="sr-only">Danger</span></span
+      >
+      <p>{{ error }}.</p>
+    </div>
+
+    <div class="row">
+      <div class="col-2">
+
+        <ng-container  *ngIf="loaderSelectPropertyDetails==true else uiConfigurationColumn" >
+          <div class="spinner-border text-white" role="status">
+            <span class="sr-only">Loading...</span>
+          </div>
+        </ng-container>
+
+
+        <ng-template #uiConfigurationColumn>
+          <div class="form-group">
+            <label for="exampleFormControlSelect1">Colonne Parametrable</label>
+            <select
+              class="custom-select"
+              id="exampleFormControlSelect1"
+              name="col_parametrable"
+              formControlName="col_parametrable"
+            >
+              <option
+                *ngFor="let columnParametrable of selectPropertyDetails"
+                [value]="columnParametrable.label"
+              >
+                {{ columnParametrable.label }}
+              </option>
+            </select>
+          </div>
+        </ng-template>
+    
+      </div>
+      <div class="col-2">
+        <div class="form-group">
+          <label for="exampleFormControlSelect1">Type</label>
+          <select
+            class="custom-select"
+            id="exampleFormControlSelect1"
+            name="type_colonne"
+            formControlName="type_colonne"
+          >
+            <option
+              *ngFor="let type_column of type_columns"
+              [value]="type_column">
+              {{ type_column }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="col-2">
+        <div class="form-group">
+            <label for="nom">Fichier</label>
+            <input type="file"(change)="onFileSelected($event)" class="form-control" id="nom" placeholder="" required formControlName="fichier">
+     
+          </div>
+      </div>
+      
+   
+      <div class="col-2">
+        <button
+        *ngIf="userService.canAddSettingsToDataSourceOnProductLine()"
+          [disabled]="!formFromFile.valid"
+          type="submit"
+          class="btn btn-primary mt-3"
+        >
+          <i class="icon-Add"> </i> Ajouter
+        </button>
+      </div>
+      <div
+        *ngIf="loaderDataFromFile"
+        class="spinner-border"
+        role="status"
+      >
+        <span class="sr-only">Chargement...</span>
+      </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+          <table class="table table-striped">
+            <caption></caption>
+            <thead>
+              <tr>
+                <th scope="col">Colonne Parametrable</th>
+                <th scope="col">Type</th>
+                <th scope="col">Valeurs</th>
+                <th *ngIf="userService.canDeleteSettingsToDataSourceOnANeverUsedProductLine()" scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="dataFromFichiers != undefined">
+              <tr
+                *ngFor="
+                  let dataFromFichier of dataFromFichiers
+                "
+              >
+                <td>
+                  {{ dataFromFichier.params.colone_parametrable }}
+                </td>
+                <td>
+                  {{ dataFromFichier.params.type_column }}
+                </td>
+              
+                <td>
+                  {{ dataFromFichier.params.valeurs }}
+                </td>
+                <td *ngIf="userService.canDeleteSettingsToDataSourceOnANeverUsedProductLine()">
+                  <i
+                  
+                    [swal]="{
+                      title: 'Confirmation',
+                      text: 'Etes-vous sûr de vouloir supprimer cet élément ?',
+                      showCancelButton: true
+                    }"
+                    (confirm)="
+                    onRemoveConfigDataSource(
+                      dataFromFichier.id
+                      )
+                    "
+                    class="icon-delete pointer"
+                  >
+                  </i>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+  
+    
+  </form>
+
+
+</div>
+</div>

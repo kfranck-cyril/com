@@ -1,0 +1,81 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+<div class="container-fluid mt-4">
+
+    <div class="row">
+        <div class="col-8">
+            <div class="card br-ctl" style="margin:0px !important;">
+                <div class="card-body">
+                    <form>
+                        <div>
+                            <label class="form-label">Veuillez sélectionner un contrôle et choisir une date pour voir le jeu de données.</label>
+                            <div class="row">
+                                <div class="col-5">
+                                    <select class="form-select" aria-label="controle-select" [(ngModel)]="controleChoosen" name="controle" required>
+                                        <option value="all">Choisir un contrôle</option>
+                                        <option *ngFor="let ctl of controleList"  value="{{ctl.controle_id}}">{{ctl.controle_name}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <div class="input-group">
+                                        <input class="form-control" placeholder="Choisir une date" name="dp" [(ngModel)]="dateChoosen" ngbDatepicker #d2="ngbDatepicker" >
+                                        <div class="input-group-append">
+                                          <button class="btn btn-secondary" (click)="d2.toggle()" type="button" >
+                                            <span class="icon icon-arrow-down" aria-hidden="true"></span>
+                                          </button>
+                                        </div>
+                                      </div>
+                                </div>
+                                <div class="col-3">
+                                    <button class="btn btn-primary" type="button" (click)="search_for_rejeu_controle()">Rechercher</button>
+                                </div>
+                            </div>
+                            
+                            
+                        </div>
+                    </form>
+                </div>
+            </div>  
+        </div>
+        <div class="col-4">
+            <div class="card br-ctl" style="margin: 0px !important; background-color: #50BE87;" *ngIf="searchvisibility">
+                <div class="card-body" >
+                    <label class="form-label">Veuillez cliquer pour rejouer ce contrôle.</label>
+                    <button class="btn btn-secondary" type="button" (click)="showDialog()">Rejouer le contrôle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p-dialog header="Préparer le rejeu du contrôle {{controleChoosen}}" [(visible)]="visible" [modal]="true" [style]="{ width: '50vw' }" [draggable]="false" [resizable]="false">
+        <p class="m-0">
+            Cette section vous permet de rejouer un ou plusieurs fichiers en entrée de ce contrôle.
+        </p>
+        <form class="mt-2 form-files-rejeu-wrapper" [formGroup]="lancerRejeuControleForm" (ngSubmit)="lancer_rejeu_controle()">
+            <div formArrayName="fieldsets">
+                <fieldset *ngFor="let fieldset of fieldsets.controls; let i = index" [formGroupName]="i">
+                    <legend>Fichier {{ i + 1 }}</legend>
+                    <label for="controleFiletype" class="form-label">1- Sélectionnez le type de fichier en entrée</label>
+                    <select class="form-select" aria-label="controle frequence"  name="controleFiletype" (change)="onChangeTypeFileChoosen()" formControlName="controleFiletype" id="controleFiletype">
+                        <option *ngFor="let tfctl of typeListFichiersByContole"  value="{{tfctl.filetype_id}}">{{tfctl.filetype_name}}</option>
+                    </select>
+                    <label for="controleFile" class="form-label mt-2">2- Uploadez le fichier pour ce contrôle</label>
+                    <input class="form-control" type="file"  (change)="onFileSelected($event)" id="controleFile" formControlName="controleFile">
+                
+                                <div style="text-align: right;"><button type="button" class="btn btn-secondary btn-sm" (click)="removeFieldset(i)">Supprimer</button></div>
+                                
+                </fieldset>
+                <button type="button" class="btn btn-secondary" (click)="addFieldset()">Ajouter un type de fichier en entrée</button>
+            </div>
+            <div style="text-align: right;"><button type="submit" class="btn btn-primary mt-3">Lancer le rejeu</button></div>
+        </form>
+    </p-dialog>
+
+    <div class="controle-rejeu-resultats mt-3" *ngIf="searchvisibility">
+        <div class="rejeu-resultats-tests-wrapper-header mb-2"><a href="#"><span class="icon-download3"></span> Contrôle {{controleChoosen}} du {{showDate(dateChoosen)}}</a></div>
+        <app-rejouer-controle-resultats-tests [resultatTests]="controleTestsArray"></app-rejouer-controle-resultats-tests>
+    </div>
+    <div class="waiting-search" *ngIf="!searchvisibility">
+        <p>Veuiller remplir le formulaire ci-dessus pour voir le jeu de données.</p>
+        <img src="../../../../assets/img/searching-icon.png" alt="">
+    </div>
+</div>

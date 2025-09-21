@@ -1,0 +1,91 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+<div class="container-fluid">
+
+
+  <nav role="navigation" class="o-stepbar" aria-label="Checkout process">
+    <p class="float-left my-1 mr-2 font-weight-bold d-sm-none">Step</p>
+    <ol>
+      <li
+        class="stepbar-item"
+        [class.current]="current === 1"
+        (click)="setCurrentStep(1)"
+      >
+        <a class="stepbar-link" href="#informations" title="1. Informations"
+          >Informations</a
+        >
+      </li>
+      <li
+        class="stepbar-item"
+        [class.current]="current === 2"
+        (click)="setCurrentStep(2)"
+      >
+        <a class="stepbar-link" href="#source" title="2. Source de données"
+          >Source de données</a
+        >
+      </li>
+      <li
+        class="stepbar-item"
+        [class.current]="current === 3"
+        (click)="setCurrentStep(3)"
+      >
+        <a class="stepbar-link" href="#regle" title="3. Configuration des colonnes"
+          >Configuration des colonnes</a
+        >
+      </li>
+      <li
+      class="stepbar-item"
+      [class.current]="current === 4"
+      (click)="setCurrentStep(4)"
+    >
+      <a class="stepbar-link" href="#regle" title="3. Champs Calculés"
+        >Champs Calculés </a
+      >
+    </li>
+    </ol>
+  </nav>
+
+  <div class="step-content">
+
+   
+
+
+     <ng-container *ngIf="current == 1">
+
+    
+      <ng-container *ngIf="isViewTableLineProduct">
+        
+        <app-table-line-product (nextCurrentStep)="setCurrentStep($event)"  (sendEventValueViewLineProduct)="updateViewTableOrAddLineProduct($event)"></app-table-line-product>
+    
+      </ng-container>
+      <ng-container *ngIf="isViewAddLineProduct">
+        <app-add-line-product (sendEventValueViewLineProduct)="updateViewTableOrAddLineProduct($event)"></app-add-line-product>
+      </ng-container>
+         <ng-container *ngIf="isViewUpdateLineProduct">
+            <app-update-line-product (sendEventValueViewLineProduct)="updateViewTableOrAddLineProduct($event)"></app-update-line-product>
+          </ng-container>
+     </ng-container>
+
+
+     <ng-container *ngIf="current == 2">
+
+      <div class="container">
+     
+        <app-line-product-data-source (nextCurrentStep)="setCurrentStep($event)"></app-line-product-data-source>
+      </div>
+     </ng-container>
+
+      <ng-container *ngIf="current == 3">
+        <div class="container">
+     
+          <app-configuration-columns (nextCurrentStep)="setCurrentStep($event)"></app-configuration-columns>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="current == 4">
+        <div class="container">
+    
+          <app-calculated-field></app-calculated-field>
+        </div>
+      </ng-container>
+  </div>
+</div>

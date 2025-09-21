@@ -1,0 +1,128 @@
+<div class="d-flex flex-column justify-content-center align-items-center">
+
+
+    <div class="card container-fluid" style="background-color: #000000;">
+      <form [formGroup]="filterSuperFrauderByDateForm" (ngSubmit)="filter()" style="margin: 0px;">
+               
+        <div class="row block-date">
+          <div class="col-4">
+   
+                <input type="date" class="form-control" placeholder="yyyy-mm-dd"
+                name="dp" formControlName="startDatePicker">
+        
+            </div>
+            <div class="col-4">
+          
+              <input type="date" class="form-control" placeholder="yyyy-mm-dd"
+              name="dp" formControlName="endDatePicker">
+       
+          </div>
+          <div class="col-4">
+      
+              <button type="submit" class="btn btn-primary block-date-button">Filtrer</button>
+     
+          </div>
+        </div>
+      </form>
+    </div>
+  
+  
+  
+  
+        
+        <div class="container-fluid">
+            <div class="row">
+              <div class="col-12 col-md-5">
+                <div class="card">
+                  <div class="card-header">
+                    Performance globale         
+                  </div>
+                    <div class="card-body" style="height: 252px;">
+                      <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptionsGauge" style="width: 80%; display: block; margin-top:-20px"></highcharts-chart>
+                    </div>
+                </div>
+          
+        
+                <div class="card">
+                  <div class="card-header">
+                    Motifs de rejet les plus fréquents
+                  </div>
+                  <div class="card-body">
+                    <div class="card-body">
+                      <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptionsPackedBubble" style="width: 80%; display: block;"></highcharts-chart>
+                    </div>
+                  </div>  
+                </div>
+                <p></p>
+              </div>
+              <div class="col-12 col-md-7">
+  
+                <div class="d-flex justify-content-between mt-3" style="gap: 10px;"  *ngIf="(homologationDossier$ | async) as homologationDossier">
+                    <div class="card-body d-flex flex-column justify-content-center align-items-center " style="width: 10%; height: 100px; background-color: #228722; color: white; border:none">
+                      <div style="font-size: 10px;">Nbre total de dossiers valides</div>
+                      <div style="font-size: 65px; font-weight: bold;">{{ homologationDossier!.dossiers_valides  }}
+                        <i class="pi pi-folder" style="font-size: 54px; color: white;"></i>
+                      </div>
+                    </div>
+  
+                    <div class="card-body d-flex flex-column justify-content-center align-items-center" style="width: 10%; height: 100px; background-color: #FF7900; color: white;border:none">
+                      <div style="font-size: 10px;">Nbre total de dossiers invalides</div>
+                      <div style="font-size: 65px; font-weight: bold;">{{ homologationDossier.dossiers_invalides  }}
+                        <i class="pi pi-folder" style="font-size: 54px; color: white;"></i> 
+                      </div>
+                    </div>
+                </div>
+                <form [formGroup]="filterSuperFrauderBySearchForm">
+                <div class="d-flex align-items-center d-flex align-items-center justify-content-between mt-3">
+                  <div style="font-size: 30px; font-weight: bold;">Agents à surveiller</div>
+                  <input type="search" formControlName="searchInput" class="form-control ml-1 " placeholder="Rechercher..." aria-label="Rechercher" style="width: 35%;">
+                  <!-- <button type="button" class="btn btn-primary">Voir Plus</button> -->
+                </div>
+              </form>
+  
+                <div class="table mt-2">
+                  <p-table 
+                    [value]="(homologationFrauders$ | async)" 
+                    [lazy]="true" 
+                    [loading]="(loaderHomologationFrauders$ | async)" 
+                    (onLazyLoad)="loadHomologationFrauders($event)" 
+                    [totalRecords]="(totalHomologationFrauders$ | async)" 
+                    [rowsPerPageOptions]="[5, 10, 20]"
+                    [paginator]="true" 
+                    [rows]="10"  
+                    [tableStyle]="{ 'min-width': '50rem' }"
+                    dataKey="res_id" 
+                    class="custom-table"
+                  >
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th scope="col">Classement</th>
+                        <th scope="col">Login</th>
+                        <th scope="col">Ratio</th>
+                        <th scope="col">Nbre de fraudes</th>
+                        <th scope="col">Nbre de dossiers traités</th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-agent>
+                      <tr>
+                        <td>
+                          <i class="pi pi-user" style="margin-right: 8px;"></i>{{ agent.classement }}
+                        </td>
+                        <td>{{ agent.login_recruteur }}</td>
+                        <td>{{ agent.ratio }}</td>
+                        <td>{{ agent.total_recrutements }}</td>
+                        <td>{{ agent.invalid_recrutements }}</td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="6" style="text-align: center;">Pas de données</td>
+                        </tr>
+                    </ng-template>
+                  </p-table>
+                </div>
+              </div> 
+            </div>
+        </div>
+           
+  </div>

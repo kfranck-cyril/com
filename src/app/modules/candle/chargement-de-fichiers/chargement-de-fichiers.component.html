@@ -1,0 +1,64 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+<div class="container-fluid">
+    <div class="controle-search-wrapper mb-4">
+        <div class="card br-ctl">
+            <div class="card-body">
+                <form class=" g-3" (ngSubmit)="upload()">
+                    <div class="mb-3">
+                        <label class="form-label">1- Sélectionnez le type de fichier en entrée</label>
+                        <select class="form-select" aria-label="controle frequence" [(ngModel)]="controleChoosenFileEntry" name="controleFiletype" (change)="onChangeTypeFileChoosen()">
+                            <option *ngFor="let tfctl of typeListFichiersByContole"  value="{{tfctl.filetype_id}}">{{tfctl.filetype_name}}</option>
+                        </select>
+                    </div>
+                    <div class="mb-3" *ngIf="controleChoosenFileEntry">
+                        <div class="mb-2"><label class="form-label">2- Sélectionnez le ou les contrôles de ce type de fichier</label></div>
+                        <div class="row">
+                            <div class="col-4" *ngFor="let ctl of controleList">
+                                <div class="form-check" >
+                                    <input class="form-check-input" type="checkbox" name="controleitem" value="{{ctl.controle_id}}" id="controleitemid{{ctl.controle_id}}">
+                                    <label class="form-check-label" for="controleitemid{{ctl.controle_id}}">{{ctl.controle_name}}</label>
+                                </div> 
+                            </div>
+                          </div>                        
+                               
+                    </div>
+                    <div class="mb-3" *ngIf="controleChoosenFileEntry">
+                        <label for="formFileMultiple" class="form-label">3- Uploadez le fichier pour ce contrôle</label>
+                        <input class="form-control" type="file" id="formFileMultiple"  (change)="onFileSelected($event)">
+                        <div class="file-wrapper mt-3" *ngIf="fileName"> 
+                                    <div *ngIf="fileTypeAccepted === false">
+                                        <div class="alert alert-warning" role="alert">
+                                            <span class="alert-icon"><span class="visually-hidden">Success</span></span>
+                                            <div>
+                                              <h4 class="alert-heading">Veuillez entrer un fichier .xls , .csv ou .xlsx .</h4>
+                                              <p>Fichier choisi : <strong>{{fileName || "Aucun fichier chargé"}}</strong> </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="fileTypeAccepted === true">
+                                        <div class="alert alert-success" role="alert">
+                                            <span class="alert-icon"><span class="visually-hidden">Success</span></span>
+                                            <div>
+                                              <h4 class="alert-heading">Ce fichier est prêt pour chargement.</h4>
+                                              <p> Fichier choisi : <strong>{{fileName || "Aucun fichier chargé"}}</strong> </p>
+                                            </div>
+                                        </div>                                         
+                                    </div>
+                        </div>
+                    </div>
+                                      
+                    <div class="">
+                      <button type="submit" class="btn btn-primary">Charger</button>
+                    </div>
+                    <div class="mt-3" *ngIf="messages && messages.text && messages.type">
+                        <div class="alert alert-{{messages.type}}" role="alert">
+                            <span class="alert-icon"><span class="visually-hidden">{{messages.type}}</span></span>
+                            <p>{{messages.text}}</p>
+                          </div>                          
+                    </div> 
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

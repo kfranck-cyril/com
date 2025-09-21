@@ -1,0 +1,132 @@
+/********************************************************************************************
+     example button(fill,small)
+     voir Style Guide Boutons : https://confluence.keyrus.info/download/attachments/21694214/guide-color-buttons-checkbox-dropdownlist.jpg?api=v2
+********************************************************************************************/
+
+@mixin btnlink(){
+  @include rhythm(14);
+  height: $height-btn-small;
+  line-height:24px;
+  padding:0 10px;
+  background: $orange;
+  color: $white;
+  @include border-radius(0);
+  outline: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  text-decoration: none;
+    &:hover {
+      color:$white;
+      background-color: $black;
+      outline:0;
+      @include box-shadow(none);
+      text-decoration: none;
+      border: 2px solid $black;
+    }
+
+}
+
+/** Style Link  Hover Visited Hover Active ***/
+@mixin links ($link, $visited, $hover, $active) {
+  & {
+    color: $link;
+    outline: none;
+    &:visited {
+      color: $visited;
+    }
+    &:hover {
+      color: $hover;
+      text-decoration: none;
+    }
+    &.active {
+      color: $active;
+    }
+    &:active, &:focus  {
+      color: $active;
+    }
+  }
+}
+
+
+/******** Clearfix  => Usage @include clearfix(); **********/
+
+@mixin clearfix() {
+  &:before,
+  &:after {
+    content: "";
+    display: table;
+  }
+  &:after {
+    clear: both;
+  }
+}
+/******** centerPosition  => Usage @include center(min-width); **********/
+@mixin centerPosition($w) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: $w;
+  @include mq('tablet-small') {
+    width: 80%;
+  }
+}
+/******** abs-pos  => Usage @include abs-pos(10px, 10px, 5px, 15px); **********/
+@mixin abs-pos ($top: auto, $right: auto, $bottom: auto, $left: auto) {
+  top: $top;
+  right: $right;
+  bottom: $bottom;
+  left: $left;
+  position: absolute;
+}
+
+/****/
+@mixin box-shadow($params) {
+  -webkit-box-shadow : $params;
+  -moz-box-shadow : $params;
+  box-shadow : $params;
+}
+
+/*** *  example hover-focus ($txt, $border, $hover, $active, $focus) **/
+@mixin hover-focus ($txt, $border, $hover, $active, $focus) {
+    color: $txt;
+    border:2px solid $border;
+    &:hover {
+      border-color: $hover;
+    }
+    &:focus {
+      border-color: $focus;
+    }
+}
+
+/*** MediaQuery Responsive***/
+$breakpoints: (
+  "phone":        400px,
+  "phone-wide":   480px,
+  "phablet":      560px,
+  "tablet-small": 640px,
+  "tablet":       768px,
+  "tablet-wide":  1024px,
+  "desktop1200":  1200px,
+  "desktop":      1248px,
+  "desktop-orange": 1281px,
+  "desktop-wide": 1440px
+);
+@mixin mq($width, $type: max) {
+  @if map_has_key($breakpoints, $width) {
+    $width: map_get($breakpoints, $width);
+    @if $type == max {
+      $width: $width - 1px;
+    }
+    @media only screen and (#{$type}-width: $width) {
+      @content;
+    }
+  }
+}
+
+/*****/
+@mixin placeholder {
+  &.placeholder { @content }
+  &:-moz-placeholder { @content }
+  &::-webkit-input-placeholder { @content }
+}

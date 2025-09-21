@@ -1,0 +1,24 @@
+
+
+
+
+
+<ng-container *ngIf="(errors$ | async) as errors">
+
+    <div
+
+
+    class="alert alert-danger alert-sm alert-red"
+    role="alert"
+    >
+    <span class="alert-icon"
+      ><span class="sr-only">Danger</span></span
+    >
+
+        <p  *ngFor="let error of errors ">{{ error }}.</p>
+  
+    
+    
+    
+    </div>
+</ng-container>

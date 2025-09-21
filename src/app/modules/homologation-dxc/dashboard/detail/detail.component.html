@@ -1,0 +1,147 @@
+<div class="client-infos-wrapper">
+    <div class="section-header-info d-flex flex-column justify-content-between"> 
+
+        <div class="section-header-info-one d-flex flex-row justify-content-between">
+
+            <div class="sub-section-header-info-one d-flex">
+              <div> 
+                <span class="d-block" style="margin: 12px 0px"> Statut</span>
+              </div> 
+              <div style="margin: 10px 12px;">
+                 <img *ngIf="itemHomologationModel?.status_algo == 'VALIDE'" width="20" height="20" src="./assets/img/checked.svg" alt="" srcset="">
+                <img *ngIf="itemHomologationModel?.status_algo == 'INVALIDE'" width="20" height="20" src="./assets/img/icon-error.png" alt="" srcset="">
+              </div> 
+            </div>
+
+        </div>
+
+        <div style="background-color: white; font-size: small !important;" class="section-header-info-two d-flex flex-column justify-content-between border border-secondary p-3">
+            <span  class="d-block mb-1"> Motif : <span class="font-weight-bold">{{itemHomologationModel?.motif}}</span></span>
+
+        </div>
+
+
+    </div>
+
+    <table class="table mt-3">
+      <caption></caption>
+        <thead class="bg-secondary">
+          <tr>
+             <th scope="col" class="text-center" colspan="2">
+                INFORMATIONS DU CLIENT
+             </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-weight-bold text-center">Nom</td>
+            <td class="text-center">{{itemHomologationModel?.lastname}}</td>
+           
+          </tr>
+          <tr>
+            <td class="font-weight-bold text-center">Prénoms </td>
+            <td class="text-center">{{itemHomologationModel?.firstname}}</td>
+           
+          </tr>
+          <tr>
+            <td class="font-weight-bold text-center">Date de naissance  </td>
+            <td class="text-center">{{itemHomologationModel?.birth_date}}</td>
+           
+          </tr>
+          <tr>
+            <td class="font-weight-bold text-center">Civilité </td>
+            <td class="text-center">{{itemHomologationModel?.civility}}</td>                 
+          </tr>
+          <tr>
+            <td class="font-weight-bold text-center">Lieu de naissance </td>
+            <td class="text-center">{{itemHomologationModel?.birth_place}}</td>                 
+          </tr>  
+          <tr>
+            <td class="font-weight-bold text-center">Ville</td>
+            <td class="text-center">{{itemHomologationModel?.town}}</td>                 
+          </tr>    
+        </tbody>
+    </table>
+
+      <table class="table mt-3">
+        <caption></caption>
+        <thead class="bg-secondary">
+          <tr>
+             <th scope="col" class="text-center" colspan="2">
+                INFORMATIONS DE LA PIECE
+             </th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td class="font-weight-bold text-center">Type de pièce </td>
+            <td class="text-center">{{itemHomologationModel?.type_piece}}</td>
+           
+          </tr>
+          <tr>
+            <td class="font-weight-bold text-center">Numéro de pièce </td>
+            <td class="text-center">{{itemHomologationModel?.identifier}}</td>                 
+          </tr>
+        </tbody>
+      </table>
+      
+    <table class="table mt-3">
+      <caption></caption>
+        <thead class="bg-secondary">
+          <tr>
+             <th scope="col" class="text-center" colspan="2">
+                PIECE
+             </th>
+          </tr>
+        </thead>
+
+        <tbody>
+         
+            <tr>
+    
+                <td class="text-center"> 
+                  <div *ngIf="(itemGetFileUls$ | async) as getFileUls" class="d-flex" style="justify-content: center">
+                    
+                    <div class="container">
+                      
+                    <div class="row mb-3">
+                      <div class="col-12 first-image" style="margin-bottom: 15px;">
+                        <p>Photo du client</p>
+                        <p-image 
+                          src="{{getFileUls.jpg_url}}" 
+                          [preview]="true"
+                          alt="Image" ngClass="hm-popup-img">
+                        </p-image>
+                      </div>
+                    </div>
+                    
+                    
+                      <div class="mt-3">
+                        <p>Photo de la pièce</p>
+                      </div>
+                    <div class="row">
+                      <div class="col-4 mb-3 second-image" *ngFor="let item of getFileUls.pieces">
+                        <p-image 
+                          src="{{item}}" 
+                          [preview]="true"
+                          alt="Image" ngClass="hm-popup-img">
+                        </p-image>
+                      </div>
+                    </div>
+                    </div>
+
+                   
+                  </div><br><br><br>
+      
+                </td>
+           
+              </tr>
+           
+            
+        </tbody>
+        
+    </table>
+
+
+</div>

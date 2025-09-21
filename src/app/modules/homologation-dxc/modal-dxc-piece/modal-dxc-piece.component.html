@@ -1,0 +1,22 @@
+
+
+
+<div *ngIf="(getFileUls$ | async) as getFileUls" class="d-flex" style="justify-content: space-around">
+  
+    <div  class="image-user">
+      <h3>photo</h3>
+
+      <img src="{{getFileUls.jpg_url}}" alt="" srcset=""> 
+    </div>
+    <div>
+
+      <h3>piece d'identité</h3>
+
+
+      <object [data]="pdfBase64" type="application/pdf" width="100%" height="600px">
+        <p>Votre navigateur ne peut pas afficher le PDF. Vous pouvez le télécharger <a [href]="pdfData">ici</a>.</p>
+      </object>
+
+    </div>
+
+  </div>

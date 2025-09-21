@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: random-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"  # Redirection automatique de HTTP vers HTTPS
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"  # Force la redirection HTTPS même si la requête initiale est HTTP
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: random-oci.ocitnetad.ci  # Ton domaine
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app-service-front  # Nom du service NodePort
+                port:
+                  number: 443  # Ton service écoute sur le port 443 (HTTPS)
+  tls:
+    - hosts:
+        - random-oci.ocitnetad.ci  # Domaine avec certificat SSL
+      secretName: random-ssl-secret  # Nom du Secret contenant le certificat SSL

@@ -1,0 +1,21 @@
+
+
+<div *ngIf="action=='rejeter'"  class="row">
+    <div class="col-12">
+        <div class="mb-3">
+            <textarea placeholder="Renseignez le motif" class="form-control" [(ngModel)]="inputMotif" id="exampleFormControlTextarea1" rows="3"></textarea>
+          </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div style="display: flex; justify-content: end;" class="col-12">
+   
+        <button type="button" (click)="closeDialog()" class="btn btn-secondary mr-1">Annuler</button>
+
+        <button *ngIf="action=='confirmer'" type="button" (click)="updateIsValue()"  class="btn btn-success">Confirmer</button>
+        <button *ngIf="action=='rejeter'"  type="button" (click)="updateIsValue()"class="btn btn-danger">Rejeter</button>
+    </div>
+</div>

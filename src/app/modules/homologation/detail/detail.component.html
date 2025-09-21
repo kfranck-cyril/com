@@ -1,0 +1,364 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-8">
+          <div class="row">
+            <div class="col-4">
+              <div class="p-2 bg-secondary border border-secondary d-flex flex-row justify-content-around ">
+                <div class="section-kpi d-flex flex-column align-items-center">
+                     <p style="font-size: 1em; color: white; text-align: center;" class="font-weight-bold">Performance globale  <span class="text-primary" style="font-size: 3em;"> {{perform | async }} %</span>  </p>
+                </div>
+              </div>
+              <div>
+                <div class="section-kpi-perfglob">
+                  <div class="section-kpi-perfglob-full"></div>
+                  <div class="section-kpi-perfglob-used color-green" [style.width.%]="perform | async">&nbsp;</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-8">
+              <div class="p-2 bg-secondary border border-secondary justify-content-around ">
+                <span style="font-size: x-small;">Veuillez choisir la periode pour laquelle vous souhaitez voir les informations.</span>
+                <div style="margin-top: 10px;"  class="row ">
+                  <div class="col-6">
+                    <div class="input-group">
+                      <input class="form-control" placeholder="yyyy-mm-dd"
+                             name="dp" [(ngModel)]="model1" ngbDatepicker #d="ngbDatepicker">
+                      <div class="input-group-append  mr-2">
+                        <button class="btn btn-secondary" (click)="d.toggle()" type="button">
+                          <span class="icon icon-arrow-down" aria-hidden="true"></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="input-group">
+                      <input class="form-control" placeholder="yyyy-mm-dd"
+                             name="dp" [(ngModel)]="model2" ngbDatepicker #d1="ngbDatepicker">
+                             <div class="input-group-append">
+                              <button class="btn btn-secondary" (click)="d1.toggle()" type="button">
+                                <span class="icon icon-arrow-down" aria-hidden="true"></span>
+                              </button>
+                            </div>
+                    </div>
+                  </div>
+                </div>
+                <div style="margin-top: 10px;">
+                  <input
+                  class="form-control mr-1"
+                  type="text"
+                  placeholder="Rechercher"
+                  name="searchTerm"
+                  [(ngModel)]="msisdn"
+                />
+                </div>
+                <div style="margin-top: 10px;"  class="row ">
+                  <div class="col-6">
+                    <div  class="input-group">
+                
+                  
+                      <select (change)="onSelectChange($event)" class="custom-select mr-1" id="dbtype">
+                        <option  *ngFor="let critere of dropdown_value" [value]="critere.code">{{critere.label}}</option>
+                      </select>
+                 
+                    <!--button type="button" (click)="executeNOK()" class="btn btn-primary ">Executer</button-->
+                
+                  </div>
+                  </div>
+                  <div class="col-6">
+                    <button type="button" style="width: 100%;display: block;" (click)="filterByDate()" class="btn btn-primary btn-inverse">Filtrer</button>
+                  </div>
+  
+                </div>
+              </div>
+              
+           
+            </div>
+          </div> 
+          
+
+          <table class="table mt-2 table-hover">
+            <caption></caption>
+            <thead class="bg-secondary">
+                <tr>
+                  <th scope="col">
+                  </th>                    
+                  <th scope="col">N° de telephone</th>
+                  <th scope="col">Date de recrutement</th>
+                  <th scope="col">Motif de rejet</th>
+                  <th scope="col">Statut Algo</th>
+                  <th scope="col">Statut Homologation</th>
+                  <th class="text-center" scope="col">Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr 
+                style="cursor: pointer;"
+                *ngFor="let datahomologation of datahomologations | async ; let i = index"
+                [class.tr-select]="selectedRowIndex === i"
+                (click)="onRowClick(datahomologation,i)"
+                >
+                  <td>
+                    <div class="custom-control custom-checkbox">
+                      <input
+                      type="checkbox"
+                      class="custom-control-input"
+                      id={{datahomologation?.msisdn_nomad}}
+                      name="isActive"
+                      [(ngModel)]="datahomologation.is_checked"
+                    />
+                    <label class="custom-control-label" for={{datahomologation.msisdn_nomad}}></label>
+                    </div>
+                  </td>
+                  <td> 
+                    <ngb-highlight
+                    [result]="datahomologation.msisdn_nomad"
+                    [term]="datahomologation._searchTerm"
+                  ></ngb-highlight>
+
+
+                  </td>
+                  <td>{{datahomologation.creation_date_nomad}}</td>
+                  <td>{{datahomologation.motif_rejet}}</td>
+                  <td class="text-center" *ngIf="datahomologation.is_valid == 'True'"> <img  style="width: 20px ; height: 20px;" src="./assets/img/checked.svg" alt="" srcset=""> </td>
+                  <td class="text-center" *ngIf="datahomologation.is_valid == 'False' "> <img  style="width: 25px ; height: 25px;" src="./assets/img/icon-error.png" alt="" srcset=""> </td>
+                  <td class="text-center" *ngIf="datahomologation.statut_dossier_nomad == 'INVALIDE'"> <img  style="width: 25px ; height: 25px;" src="./assets/img/icon-error.png" alt="" srcset=""> </td>
+                  <td class="text-center" *ngIf="datahomologation.statut_dossier_nomad == 'VALIDE'"> <img  style="width: 20px ; height: 20px;" src="./assets/img/checked.svg" alt="" srcset=""> </td>
+                  <td class="text-center" *ngIf="datahomologation.statut_dossier_nomad == 'VALIDE LITE'"> <img  style="width: 20px ; height: 20px;" src="./assets/img/accept.png" alt="" srcset=""> </td>     
+
+                  <td *ngIf="datahomologation.is_valid == 'False' && datahomologation.statut_dossier_nomad == 'INVALIDE'" style="display: flex;">
+                    <button type="button"  class="btn btn-success btn-sm mr-1" (click)="updateData('confirmer' , datahomologation.id_nomad)" [disabled]="true">Confirmer</button>
+                    <button type="button" class="btn btn-danger btn-sm" (click)="updateData('rejeter' ,  datahomologation.id_nomad)" [disabled]="true">Rejeter</button>
+                    </td>
+
+                    <td *ngIf="datahomologation.is_valid == 'True' && datahomologation.statut_dossier_nomad == 'VALIDE'" style="display: flex;">
+                      <button type="button"  class="btn btn-success btn-sm mr-1" (click)="updateData('confirmer' , datahomologation.id_nomad)" [disabled]="true">Confirmer</button>
+                      <button type="button" class="btn btn-danger btn-sm" (click)="updateData('rejeter' ,  datahomologation.id_nomad)" [disabled]="true">Rejeter</button>
+                      </td>
+
+                      <td *ngIf="(datahomologation.is_valid == 'True' && datahomologation.statut_dossier_nomad == 'INVALIDE') || (datahomologation.is_valid == 'False' && datahomologation.statut_dossier_nomad == 'VALIDE') " style="display: flex;">
+                        <button type="button"  class="btn btn-success btn-sm mr-1" (click)="updateData('confirmer' , datahomologation.id_nomad)" [disabled]="datahomologation.is_verified == 'confirmer'">Confirmer</button>
+                        <button type="button" class="btn btn-danger btn-sm" (click)="updateData('rejeter' ,  datahomologation.id_nomad)" [disabled]="datahomologation.is_verified == 'rejeter'">Rejeter</button>
+                        </td>
+
+                        <td *ngIf="(datahomologation.is_valid == 'True' && datahomologation.is_valid == 'FALSE') || datahomologation.statut_dossier_nomad == 'VALIDE LITE'" style="display: flex;">
+                          <button type="button"  class="btn btn-success btn-sm mr-1" (click)="updateData('confirmer' , datahomologation.id_nomad)" [disabled]="datahomologation.is_verified == 'confirmer'">Confirmer</button>
+                          <button type="button" class="btn btn-danger btn-sm" (click)="updateData('rejeter' ,  datahomologation.id_nomad)" [disabled]="datahomologation.is_verified == 'rejeter'">Rejeter</button>
+                          </td>
+                </tr>            
+              </tbody>
+
+
+          </table>
+          <div *ngIf="(total | async) == 0" class="d-flex justify-content-center">
+            Donnée Vide
+          </div>
+      
+          <div class="d-flex justify-content-between p-2">
+            <ngb-pagination
+              [collectionSize]="(total | async)!"
+              [(page)]="homologationDetailService._page"
+              [pageSize]="homologationDetailService._pageSize"
+              (pageChange)="pageChange($event)"
+              [rotate]="true"
+              [maxSize]="15"
+            >
+            </ngb-pagination>
+      
+            <select
+              class="custom-select"
+              style="width: auto"
+              name="pageSize"
+              [(ngModel)]="homologationDetailService._pageSize"
+            >
+              <option [ngValue]="2">2 éléments page</option>
+              <option [ngValue]="4">4 éléments par page</option>
+              <option [ngValue]="6">6 éléments par page</option>
+            </select>
+          </div>
+        </div>
+        <div style="background-color: #eee;" class="col-4">
+            <div class="client-infos-wrapper">
+                <div class="section-header-info d-flex flex-column justify-content-between">
+
+                    <div class="section-header-info-one d-flex flex-row justify-content-between">
+    
+                        <div class="sub-section-header-info-one">
+                            <span class="d-block"> N° de telephone</span>
+    
+                            <span style="font-size: x-large;" class="d-block font-weight-bold"> {{ homologationModel?.msisdn_nomad }}</span>
+                            
+                        </div>
+
+                        <span *ngIf="homologationModel?.is_valid == 'True'" class="d-block mb-1"> Statut :  <img width="20" height="20" src="./assets/img/checked.svg" alt="" srcset=""></span>
+                        <span *ngIf="homologationModel?.is_valid == 'False'" class="d-block mb-1"> Statut :  <img width="20" height="20" src="./assets/img/icon-error.png" alt="" srcset=""></span>
+                    </div>
+    
+                    <div style="background-color: white; font-size: small !important;" class="section-header-info-two d-flex flex-column justify-content-between border border-secondary p-3">
+                        <span class="d-block mb-1"> Date : <span class="font-weight-bold">{{homologationModel?.birthdate_idbase}}</span> </span>
+                        <span  class="d-block mb-1"> Motif : <span class="font-weight-bold">{{homologationModel?.motif_rejet}}</span></span>
+        
+                    </div>
+    
+    
+                </div>
+
+            <table class="table mt-3">
+              <caption></caption>
+                <thead class="bg-secondary">
+                  <tr>
+                     <th class="text-center" colspan="2">
+                        ID BASE
+                     </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-weight-bold text-center">Type de piece </td>
+                    <td class="text-center">{{homologationModel?.description_idbase}}</td>
+                   
+                  </tr>
+                  <tr>
+                    <td class="font-weight-bold text-center">Numero de piece </td>
+                    <td class="text-center">{{homologationModel?.numero_piece_idbase}}</td>
+                   
+                  </tr>
+                  <tr>
+                    <td class="font-weight-bold text-center">Nom </td>
+                    <td class="text-center">{{homologationModel?.firstname_idbase}}</td>
+                   
+                  </tr>
+                  <tr>
+                    <td class="font-weight-bold text-center">Prenom </td>
+                    <td class="text-center">{{homologationModel?.lastname_idbase}}</td>                 
+                  </tr>
+                  <tr>
+                    <td class="font-weight-bold text-center">Date naissance </td>
+                    <td class="text-center">{{homologationModel?.birthdate_idbase}}</td>                 
+                  </tr>
+                  <tr>
+                    <td class="font-weight-bold text-center">Date Emission </td>
+                    <td class="text-center">{{homologationModel?.date_etablissement_idbase}}</td>                 
+                  </tr>
+
+                  <tr>
+                    <td class="font-weight-bold text-center">Date Expiration </td>
+                    <td class="text-center">{{homologationModel?.date_expiration_idbase}}</td>                 
+                  </tr>
+                  <tr>
+                    <td class="font-weight-bold text-center">Lieu Etablissement </td>
+                    <td class="text-center">{{homologationModel?.lieu_etablissement_idbase}}</td>                 
+                  </tr>   
+                  <tr>
+                    <td class="font-weight-bold text-center">Statut Dossier </td>
+                    <td class="text-center">{{homologationModel?.status_dossier_idbase}}</td>                 
+                  </tr>       
+                </tbody>
+              </table>
+
+              <table class="table mt-3">
+                <caption></caption>
+                <thead class="bg-secondary">
+                  <tr>
+                     <th class="text-center" colspan="2">
+                        NOMAD
+                     </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-weight-bold text-center">Numero</td>
+                    <td class="text-center">{{homologationModel?.msisdn_nomad}}</td>                 
+                  </tr>
+                  
+                  <tr>
+                    <td class="font-weight-bold text-center">Type de piece </td>
+                    <td class="text-center">{{homologationModel?.type_piece_nomad}}</td>
+                   
+                  </tr>
+
+                  <tr>
+                    <td class="font-weight-bold text-center">Image de la piece </td>
+                    <td class="text-center"> <a [href]="homologationModel?.url" target="_blank">voir la piece</a> </td>
+                   
+                  </tr>
+
+                  <tr>
+                    <td class="font-weight-bold text-center">Numero de piece </td>
+                    <td class="text-center">{{homologationModel?.numero_piece_nomad}}</td>
+                   
+                  </tr>
+                  <tr>
+                    <td class="font-weight-bold text-center">Nom </td>
+                    <td class="text-center">{{homologationModel?.first_name_nomad}}</td>
+                   
+                  </tr>
+                  <tr>
+                    <td class="font-weight-bold text-center">Prenom </td>
+                    <td class="text-center">{{homologationModel?.last_name_nomad}}</td>                 
+                  </tr>
+
+                  <tr>
+                    <td class="font-weight-bold text-center">Statut Dossier</td>
+                    <td class="text-center">{{homologationModel?.statut_dossier_nomad}}</td>                 
+                  </tr>
+
+             
+
+                </tbody>
+              </table>
+
+
+              <table class="table mt-3">
+                <caption></caption>
+                <thead class="bg-secondary">
+                  <tr>
+                     <th class="text-center" colspan="2">
+                        MOTIF HOMOLOGATION
+                     </th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td colspan="2">
+                      {{homologationModel.commentaire_homologation}}
+                    </td>
+              
+                  </tr>
+                </tbody>
+                
+              </table>
+
+            </div>
+
+       
+
+          
+            
+        </div>
+
+    </div>
+</div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title h5" id="exampleModalLabel">Modal title</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
+        </div>
+        <div class="modal-body">
+          ...
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <p-toast></p-toast>

@@ -1,0 +1,14 @@
+
+<div class="overlay" (click)="closeSidbar()"  [class.active]="menuOpen "></div>
+
+<!-- Toolbar -->
+<div  class="wrapper">
+
+    <app-header (toggleHeaderMenu)="toggleMenuHandler($event)" [isOpen]="menuOpen"></app-header>
+    <app-sidebar (toggleHeaderMenu)="toggleMenuHandler($event)"   class="sidebar" [class.isOpen]="menuOpen "></app-sidebar>
+    <div id="mainn" [class.toggled]="menuOpen" >
+        <router-outlet></router-outlet>
+    </div>
+
+</div>
+

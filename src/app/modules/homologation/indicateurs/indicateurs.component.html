@@ -1,0 +1,95 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+<div class="container-fluid mt-4">
+    <div class="card">    
+        <div class="card-body">
+            <div class="row">
+                <div class="col-4">
+                            <div class="input-group">
+                                <input class="form-control" placeholder="Date de début"
+                                       name="dp" [(ngModel)]="dateDebut" ngbDatepicker #d="ngbDatepicker">
+                                <div class="input-group-append  mr-2">
+                                  <button class="btn btn-secondary" (click)="d.toggle()" type="button">
+                                    <span class="icon icon-arrow-down" aria-hidden="true"></span>
+                                  </button>
+                                </div>
+                              </div>
+                </div>
+                <div class="col-4">
+                            <div class="input-group">
+                                <input class="form-control" placeholder="Date de fin"
+                                       name="dp" [(ngModel)]="dateFin" ngbDatepicker #d1="ngbDatepicker">
+                                <div class="input-group-append  mr-2">
+                                  <button class="btn btn-secondary" (click)="d1.toggle()" type="button">
+                                    <span class="icon icon-arrow-down" aria-hidden="true"></span>
+                                  </button>
+                                </div>
+                              </div>
+                </div>
+                <div class="col-4">
+                    <button type="button" style="width: 100%;display: block;"  class="btn btn-primary">Filtrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <app-loader *ngIf="loader"></app-loader>
+   <div *ngIf="!loader">
+    <div class="row">
+        <div class="col-4 kpi-wrapper-item">
+            <div class="card">    
+                <div class="card-body">
+                    <div class="hkpi-title">Performance globale</div>
+                    <div class="hkpi-body">
+                        <highcharts-chart 
+                       [Highcharts]="highcharts" 
+                       [options]="chartOptionsPerfGlob"
+                       style="width: 100%; display: block;height: 230px;"
+                     ></highcharts-chart>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-8 kpi-wrapper-item">
+            <div class="card">    
+                <div class="card-body">
+                    <div class="hkpi-title">Taux d’évolution de la  performance global  IA par jour</div>
+                    <div class="hkpi-body"><highcharts-chart 
+                        [Highcharts]="highcharts" 
+                        [options]="chartOptionsHistPerfGlob"
+                        style="width: 100%; display: block;height: 230px;"
+                      ></highcharts-chart></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-6 kpi-wrapper-item">
+            <div class="card">    
+                <div class="card-body">
+                    <div class="hkpi-title">Motifs de rejet les plus fréquents</div>
+                    <div class="hkpi-body"><highcharts-chart 
+                        [Highcharts]="highcharts" 
+                        [options]="chartOptionsMotifs"
+                        style="width: 100%; display: block;"
+                      ></highcharts-chart></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 kpi-wrapper-item">
+            <div class="card">    
+                <div class="card-body">
+                    <div class="hkpi-title">Traitements (manuel vs automatique)</div>
+                    <div class="hkpi-body"><div class="hkpi-body"><highcharts-chart 
+                        [Highcharts]="highcharts" 
+                        [options]="chartOptionsTraitement"
+                        style="width: 100%; display: block;height: 450px;"
+                      ></highcharts-chart></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+   </div>
+    
+
+
+</div>

@@ -1,0 +1,138 @@
+<ngx-ui-loader></ngx-ui-loader>
+<p-toast />
+<div *ngIf="testitem">
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+
+<div class="container-fluid page-test">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a routerLink="/candle/dashboard">Tableau de bord</a></li>
+          <li class="breadcrumb-item"><a routerLink="/candle/control-page/{{testitem.controle}}">{{testitem.controle_name}}</a></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            {{testitem.test_name}}
+          </li>
+        </ol>
+      </nav>
+    <div class="row">
+        <div class="col-5">
+            <div class="card br-ctl testpage-form">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="input-group col-sm-4">
+                            <label for="">Date </label>
+                            <div class="dateTest"><input class="form-control" type="text" value="{{ dateTest }}" aria-label="readonly input example" readonly></div>
+
+                        </div>
+                        <div class="input-group col-sm-5">
+                            <label for="">Fichiers</label>
+                            <select class="form-select" aria-label="controle frequence" name="frequence" [(ngModel)]="fichierTest" >
+                                <option  value="all">Sélectionner un fichier</option>
+                                <option *ngFor="let fich of fichiersTestList"  value="{{fich}}">{{fich}}</option>
+
+                            </select>
+                        </div>
+                        <div class="col-sm-3">
+                            <button type="button" (click)="getTestDetails()" [disabled]="fichierTest ==='all'" class="btn btn-primary" style="margin-left: 1em;text-align: center;">Voir</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-4">
+            <div class="card br-ctl" [ngClass]="{'test_failed': testitem.fail === true, 'test_sucess' : testitem.fail == false  }">
+                <div class="card-body">
+                    <div class="mb-1"><strong>Statut</strong> :
+                        <span *ngIf="testitem.fail === true">Echec</span>
+                        <span *ngIf="testitem.fail === false">Succès</span>
+                    </div>
+                    <div class="mb-1"><strong>Test index</strong> : {{testitem.test_index_name}}</div>
+                    <div><strong>Description</strong> : {{testitem.description}}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="card br-ctl">
+                <div class="card-body">
+                    <div class="mb-1"><strong>Nombre module</strong> : {{testitem.number_module}}</div>
+                    <div class="mb-1"><strong>Nombre module échec</strong> : {{testitem.number_module_fail}}</div>
+                    <div style="text-align: right;"> <span style="color: #FF7900; cursor: pointer;" (click)="viewStats()"><strong>Voir les stats</strong></span> </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <app-loader *ngIf="loader"></app-loader>
+    <div *ngIf="!loader" class="mt-3">
+        <div class="row" *ngIf="fichierTestDetails">
+            <div class="col" *ngFor="let item of fichierTestDetails.test_returns">
+                <div class="card br-ctl">
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col" style="font-weight: bold;color: #ff7900;"><h3><i class="icon-generic-document"></i> {{item.return_name}}</h3></div>
+                            <div class="col" style="text-align: right;">
+                                <!--button type="button" class="btn btn-secondary" (click)="exportTestData(item)">Exporter</button-->
+                                <button type="button" class="btn btn-secondary" (click)="downloadTestData(item)">Exporter</button>
+                            </div>
+                        </div>
+                        <p-table
+                        #dt1
+                        dataKey="id"
+                        [value]="item.return_datas"
+                        [tableStyle]="{ 'min-width': '50rem' }"
+                        [columns]="item.return_headers"
+                        [paginator]="true"
+                        [rows]="10"
+                        [showCurrentPageReport]="true"
+                        [globalFiltersFiels]="['res']"
+                        ngClass="result-files-table"
+                        >
+                            <ng-template pTemplate="header" let-columns>
+                                <tr>
+                                    <th scope="col" *ngFor="let col of columns">
+                                        {{ col.title }}
+
+                                    </th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-result>
+                                <tr>
+                                    <td *ngFor="let res of result.value">
+                                        {{ res?.toLocaleString() }}
+                                    </td>
+                                </tr>
+                            </ng-template>
+
+                        </p-table>
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="waiting-search" *ngIf="!fichierTestDetails && !loader ">
+        <p>Aucune donnée trouvée.</p>
+        <img src="../../../../assets/img/searching-icon.png" alt="">
+    </div>
+
+    <p-dialog header="Header" [(visible)]="visible" class="stats-popup-wrapper" [modal]="true" [style]="{ width: '60vw' }" [draggable]="false" [resizable]="false">
+        <ng-template pTemplate="header">
+            <div class="form-popup-title" style="font-weight: bold;"> <img src="../../../../assets/img/rd_title_page_bg_2.png" style="width: 35px;" alt=""> Statistiques du test {{testitem.test_name}} - Date : {{dateTest}}</div>
+        </ng-template>
+        <div class="form-popup-content">
+            <div class="row">
+                <div class="col-4 mb-2" *ngFor="let stat of testitem.stats">
+                    <div style="text-transform: uppercase; word-wrap: break-word;">{{stat.TITLE}}</div>
+                    <div><strong>{{stat.VALUES?.toLocaleString()}}</strong></div>
+                </div>
+            </div>
+        </div>
+    </p-dialog>
+
+</div>
+
+
+</div>

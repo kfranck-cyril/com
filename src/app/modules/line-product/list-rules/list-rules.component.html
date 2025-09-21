@@ -1,0 +1,90 @@
+
+
+
+<div class="card">
+  <div class="d-flex bd-highligh">
+    <div class="form-inline p-2 flex-grow-1 bd-highlight">
+      Rechercher:
+      <input class="form-control ml-2" type="text" name="searchTerm" />
+    </div>
+    <div class="p-2 bd-highlight">
+      <a *ngIf="userService.canAddCommissionRules()" (click)="goToConfigurationRule()" class="btn btn-primary"
+        >Ajouter une nouvelle règle</a
+      >
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="mb-3">
+      <div class="alert alert-info alert-sm" role="alert" style="margin-bottom: 0px !important; padding: 0px !important;">
+        <span class="alert-icon"><span class="visually-hidden">Info</span></span>
+        <p>Veuillez sélectionner une ligne de produits pour ajouter une nouvelle règle ou pour voir la liste des règles.</p>
+      </div>
+      <select
+        class="custom-select"
+        id="exampleFormControlSelect2"
+        [(ngModel)]="lineProductSelected"
+        (change)="onLineProductChange()"
+      >
+        <option *ngFor="let lineProduct of lineProducts" [value]="lineProduct.id">
+          {{ lineProduct.product_line_label }}
+        </option>
+      </select>
+    </div>
+    <table class="table table-striped">
+      <caption></caption>
+      <thead>
+        <tr>
+          <th scope="col">Ligne de produits</th>
+          <th scope="col">Libelle de la règle</th>
+          <th scope="col">Statut</th>
+          <th *ngIf="userService.canEditCommissionRules() || userService.canDeleteANeverUsedCommissionRules()" scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody *ngFor="let item of listRuleByLineProduct">
+        <tr>
+          <td>
+            {{ currentLineProduct }}
+          </td>
+
+          <td>
+            {{ item.rule_name }}
+          </td>
+
+          <td>
+            <span
+              [class]="
+                'badge badge-' + (item.active == true ? 'success' : 'danger')
+              "
+            >
+              active</span
+            >
+          </td>
+          <td>
+            <img
+
+            *ngIf="userService.canEditCommissionRules()"
+              class="pointer"
+              (click)="editConfigurationRule(item)"
+              style="height: 18px; width: 18px"
+              src="./assets/img/pencil.png"
+              alt=""
+              srcset=""
+            />
+            <i
+            *ngIf="userService.canDeleteANeverUsedCommissionRules()"
+              [swal]="{
+                title: 'Confirmation',
+                text: 'Etes-vous sûr de vouloir supprimer cet élément ?',
+                showCancelButton: true
+              }"
+              (confirm)="onRemoveRule(item.id)"
+              class="icon-delete pointer"
+            >
+            </i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="listRuleByLineProduct.length == 0" class="p-2" style="text-align: center;font-weight: bold;">Aucune règle créée pour cette ligne de produit.</div>
+  </div>
+</div>

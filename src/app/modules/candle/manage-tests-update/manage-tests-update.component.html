@@ -1,0 +1,44 @@
+<div class="container">
+    <button
+    type="button"
+    (click)="redirectListTests()"
+    class="btn btn-secondary btn-icon btn-sm mt-1"
+  >
+    <span class="sr-only">Icon</span>
+    <span class="icon icon-arrow-previous" aria-hidden="true"></span> &nbsp; &nbsp;Retour à la liste
+  </button>
+
+  <div class="mt-3">
+    <div style="font-size: 0.875rem;font-weight: 700;"><i class="random-info"></i> Modifier un test </div>
+  </div>
+  <form [formGroup]="modifForm" (ngSubmit)="updateTest()">
+  <div class="card p-4" >
+    <div class="row mb-3">
+        <div class="col-sm-6">
+            <label for="">Nom du test</label>
+            <input  type="text" class="form-control" formControlName="champ1" id="champ1" [(ngModel)]="test.test_name">
+        </div>
+        <div class="col-sm-6">
+            <label for="">Contrôle</label>
+            <select class="form-select" [(ngModel)]="test.controle" formControlName="champ2" id="champ2">
+              <option value="all">Choisir un contrôle</option>
+              <option *ngFor="let item of ListControles" value="{{item.controle_id}}">{{item.controle_name}}</option>
+            </select>
+        </div>
+        <div class="col-sm-12 mt-3">
+          <label for="">Description</label>
+          <textarea class="form-control" formControlName="champ3" id="champ3" rows="3" [(ngModel)]="test.description"></textarea>
+      </div>
+        <div class="col-sm-12">
+          <label for="">&nbsp;</label>
+          <div class="buttons" style="text-align: center;">
+            <button type="submit" class="btn btn-primary" [disabled]="modifForm.invalid">Mettre à jour</button>
+        </div>
+        </div>
+
+    </div>
+
+
+  </div>
+  </form>
+</div>

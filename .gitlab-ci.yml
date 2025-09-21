@@ -1,0 +1,29 @@
+---
+
+variables:
+#   To change (warning)
+  IMAGE_NAME: random_frontend
+  REGISTRY_PROJECT_NAME: random
+  NAMESPACE: random-frontend
+  DEPLOYMENT_NAME: angular-app-deployment
+  APP_NAME: random-front
+  SONAR_TOKEN: sqp_f7d7e189e60b91f370c347acc25fa3405b21c7d1
+  KEY_PROJECT: random-webapp
+  # This variables are in CI-CD-VAR
+  #REGISTRY_USER_REPO: $REGISTRY_USER
+  #REGISTRY_PASSWORD_REPO: $REGISTRY_PASSWORD
+  #ROBIN_USER_REPO: $ROBIN_USER
+  #ROBIN_PASSWORD_REPO: $ROBIN_PASSWORD
+
+  TAGGED_IMAGE: ${REGISTRY_HOST}/${REGISTRY_PROJECT_NAME}/${IMAGE_NAME}
+  EMAIL_ID: cyril.keulegbe@orange.com
+  USER_ID: KXTG5452
+  DESTINATION_REPO: gitlab_analytics.ocitnetad.ci/random/random-webapp.git
+  TAG_RELEASE: 1.1.15
+
+
+
+include:
+  - project: 'template/pipelines/k8s-deployment'
+    ref: random-frontend
+    file: '/.gitlab-ci.yml'

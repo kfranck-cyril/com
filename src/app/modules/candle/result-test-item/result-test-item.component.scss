@@ -1,0 +1,20 @@
+
+
+
+.test_failed{
+    background-color: rgb(205, 60, 20,0.2); 
+    border: 0.125rem solid #CD3C14;
+}
+
+.test_sucess{
+    background-color: rgb(50, 200, 50,0.2); 
+    border: 0.125rem solid #32C832;
+}
+
+.card-title-test{
+    margin-bottom: 1rem !important;
+    font-size: 1.125rem;
+    line-height: 1.1111111111;
+    letter-spacing:-0.0125rem;
+    font-weight: 700;
+}

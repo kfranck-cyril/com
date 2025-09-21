@@ -1,0 +1,26 @@
+th {
+    background-color: black !important;
+    color: rgb(255, 255, 255) !important;
+    font-size: 11px !important;
+}
+tr {
+border: 1px solid black !important;
+font-size: 11px !important;
+font-weight: bold !important;
+}
+
+.block-date{
+    margin: 15px;
+}
+
+
+.block-date-button{
+    padding: 8px 65px;
+}
+
+.block-date-button:hover, .block-date-button:focus{
+    background-color: #ff7900;
+    color: black;
+}
+
+

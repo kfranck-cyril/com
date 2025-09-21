@@ -1,0 +1,53 @@
+@import "../../../assets/scss/helpers/_variables";
+img {
+    width: 30px;
+    height: 30px;
+}
+.navbar-dark .navbar-brand {
+  color: $orange;
+  margin-bottom: 15px;
+  margin-top: 11px;
+}
+
+button {
+  height: 44px;
+  font-size: 30px !important;
+  padding: 10px;
+  background: transparent;
+  color: white;
+  font-size: 17px;
+  border-left: none; /* Prevent double borders */
+  cursor: pointer;
+  border: none;
+}
+
+button:hover {
+  background: transparent;
+  color: $orange;
+}
+
+.toggleIcon i {
+  font-size: 15px;
+}
+
+.navbar-brand {
+  display: block;
+}
+.navbar-brand .text {
+  color: $orange;
+  margin-bottom: 20px;
+}
+input {
+  width: 400px;
+  margin-left: 20px;
+}
+
+.navbar-brand .title{
+  display: inline-block;
+}
+
+@media (min-width: 768px) {
+  .navbar-expand-lg {
+    padding: 0.4375rem 0 0.9rem !important;
+  }
+}

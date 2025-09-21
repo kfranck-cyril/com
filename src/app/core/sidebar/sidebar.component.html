@@ -1,0 +1,119 @@
+
+<div id="sidebarMenu" >
+ 
+
+    <div class="sidebar-sticky pt-3">
+      
+    
+      <ul class="nav nav-pills flex-column mb-auto">
+        <li (click)="menuToggled()" class="nav-item ml-1">
+          <a class="nav-link" routerLinkActive="active" [routerLink]="['/home']">
+            <i class="random-home"> </i>
+            <span>Accueil</span>
+          </a>
+        </li>
+       
+      
+      <li class="nav-item">
+        <a  class="nav-link" data-toggle="collapse" href="#collapseTwo"
+          aria-expanded="false" aria-controls="collapseTwo" (click)="isCollapsed2 = !isCollapsed2">
+          <i class="random-numero_unique"> </i>
+        <span>Homologation</span>
+        <i class="icon-small" [ngClass]="isCollapsed ? 'icon-arrow-up' : 'icon-arrow-down'" ></i>
+        </a>
+        <ul id="collapseTwo" class="collapse" aria-labelledby="headingOne">
+          <li (click)="menuToggled()"class="nav-item" >
+            <a class="nav-link" routerLinkActive="active" [routerLink]="['/homologation-dxc/dashboard']">
+              <i class="icon-all-channels"> </i>
+              <span>Dashboard</span>
+            </a> 
+          </li>
+          <li *ngIf="userService.canAccessTheCandleModuleKPI()" (click)="menuToggled()"class="nav-item" >
+            <a class="nav-link" routerLinkActive="active" [routerLink]="['/homologation-dxc/indicateur']">
+              <i class="icon-all-channels"> </i>
+              <span>KPI</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+
+    <li *ngIf="userService.canAccessTheCommissionModule()" class="nav-item" >
+      <a  class="nav-link" data-toggle="collapse" href="#collapseThree"
+          aria-expanded="false" aria-controls="collapseOne" (click)="isCollapsed2 = !isCollapsed2">
+        <i class="random-money"> </i>
+        <span>Commission</span>
+        <i class="icon-small" [ngClass]="isCollapsed ? 'icon-arrow-up' : 'icon-arrow-down'" ></i>
+      </a>
+    <ul id="collapseThree" class="collapse" aria-labelledby="headingOne">
+      <li *ngIf="userService.canViewTheDataSourceOverview()"  (click)="menuToggled()"class="nav-item" >
+        <a class="nav-link" routerLinkActive="active" [routerLink]="['/data-source/list']">
+          <i class="icon-all-channels"> </i>
+          <span>Data Source</span>
+        </a>
+      </li>
+      <li (click)="menuToggled()"class="nav-item" >
+        <a *ngIf="userService.canViewTheDataLinkDashbord()" class="nav-link" routerLinkActive="active" [routerLink]="['/line_product/linking-data-source']">
+          <i class="icon-all-channels"> </i>
+          <span>Liaison de données </span>
+        </a>
+      </li>
+      <li (click)="menuToggled()" class="nav-item" >
+        <a *ngIf="userService.canViewCommissionRules()" class="nav-link" routerLinkActive="active" [routerLink]="['/line_product/configuration-rules']">
+          <i class="icon-all-channels"> </i>
+          <span>Configuration des règles </span>
+        </a>
+      </li>
+    </ul>
+    </li>
+     
+    
+  <!--Candle-->
+  <li  *ngIf="userService.canAccessTheCandleModule()"  class="nav-item" >
+    <a   class="nav-link" data-toggle="collapse" href="#collapseFive"
+        aria-expanded="false" aria-controls="collapseOne" (click)="isCollapsed2 = !isCollapsed2">
+      <i class="random-control_mydata"> </i>
+      <span>Candle</span>
+      <i class="icon-small" [ngClass]="isCollapsed ? 'icon-arrow-up' : 'icon-arrow-down'" ></i>
+    </a>
+  <ul id="collapseFive" class="collapse" aria-labelledby="headingOne">
+    <li (click)="menuToggled()"class="nav-item" *ngIf="userService.canAccessTheCandleModule()">
+      <a class="nav-link" routerLinkActive="active" [routerLink]="['/candle/dashboard']">
+        <i class="icon-all-channels"> </i>
+        <span>Tableau de bord</span>
+      </a>
+    </li>
+    <li (click)="menuToggled()"class="nav-item" *ngIf="userService.canUploadFilesControle()" >
+      <a class="nav-link" routerLinkActive="active" [routerLink]="['/candle/upload-files']">
+        <i class="icon-all-channels"> </i>
+        <span>Charger les fichiers</span>
+      </a>
+    </li>
+    <li (click)="menuToggled()"class="nav-item" *ngIf="userService.canReplayAControle()">
+      <a class="nav-link" routerLinkActive="active" [routerLink]="['/candle/rejouer-controle']">
+        <i class="icon-all-channels"> </i>
+        <span>Rejouer un contrôle</span>
+      </a>
+    </li>
+    <li (click)="menuToggled()"class="nav-item" *ngIf="userService.canViewControlesPageManagement()">
+      <a class="nav-link" routerLinkActive="active" [routerLink]="['/candle/manage-controles']">
+        <i class="icon-all-channels"> </i>
+        <span>Gestion des contrôles</span>
+      </a>
+    </li>
+    <li (click)="menuToggled()"class="nav-item" *ngIf="userService.canViewTestsPageManagement()">
+      <a class="nav-link" routerLinkActive="active" [routerLink]="['/candle/manage-tests']">
+        <i class="icon-all-channels"> </i>
+        <span>Gestion des tests</span>
+      </a>
+    </li>
+ 
+  </ul>
+</li>
+
+
+
+      </ul>
+    </div>
+  </div>
+

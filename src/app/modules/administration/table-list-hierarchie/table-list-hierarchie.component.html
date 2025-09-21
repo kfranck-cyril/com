@@ -1,0 +1,42 @@
+<div class="card" style="margin: 0px;">
+    <div class="d-flex bd-highligh">
+        <div class="form-group form-inline p-2 flex-grow-1 bd-highlight">
+          Rechercher:
+          <input class="form-control ml-2" type="text" name="searchTerm" />
+     
+        </div>
+        <div class="p-2 bd-highlight">
+          <a (click)="redirectToAddNewHierarchie()" class="btn btn-primary"
+            >Ajouter une nouvelle hiérarchie</a
+          >
+        </div>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <caption></caption>
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Type</th>
+                    <th>Hiérarchie</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of HierarchieListing">
+                    <td>{{item.product}}</td>
+                    <td>{{item.type}}</td>
+                    <td>{{item.hierarchie}}</td>
+                    <td><span [class]="'badge badge-'+(item.active == true ? 'success' : 'danger')">{{item.active == true? 'active' : 'inactive'}}</span></td>
+                    <td>
+                        <img alt="Modifier" class="pointer" style="height: 18px; width: 18px" src="./assets/img/pencil.png"/>
+                        <i class="icon-delete pointer"> </i>
+                    </td>
+                </tr>
+            </tbody>
+            
+        </table>
+    </div>
+     
+</div>

@@ -1,0 +1,41 @@
+
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-12 mt-3">
+            <div class="btn-group ml-4"  aria-label="Basic example">
+                <button type="button" class="btn mr-2" [class.btn-primary]="!isButtonInfo" [class.btn-secondary]="isButtonInfo" (click)="toggleButtonClass(); updateViewDetailsConfigurationColumns(1)">Base de données</button>
+                <button type="button" class="btn" [class.btn-primary]="isButtonInfo" [class.btn-secondary]="!isButtonInfo" (click)="toggleButtonClass(); updateViewDetailsConfigurationColumns(2)">Fichier</button>
+                
+            </div>
+        </div>   
+    </div>
+    
+    
+    <div [style.display]="current == 1 ? 'block' : 'none'">
+        <app-data-from-database></app-data-from-database>
+    </div>
+    <div [style.display]="current == 2 ? 'block' : 'none'">
+        <app-data-from-file></app-data-from-file>
+    </div>
+  <div  class="" style="position: relative;">
+        <button
+          type="button"
+          (click)="goToTabCalculatedField()"
+          class="btn btn-primary btn-icon btn-lg" style="position: absolute; top: -200px; right: -40px;"
+        >
+          <span class="sr-only">Icon</span>
+          <span class="icon icon-arrow-next" aria-hidden="true"></span>
+        </button>
+      </div>
+       
+   
+</div>
+
+
+
+
+
+
+

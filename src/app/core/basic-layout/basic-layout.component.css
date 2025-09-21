@@ -1,0 +1,33 @@
+.flex-container {
+  /* We first create a flex layout context */
+  display: flex;
+  /* Then we define the flow direction
+     and if we allow the items to wrap
+   * Remember this is the same as:
+   * flex-direction: row;
+   * flex-wrap: wrap;
+   */
+  flex-flow: row wrap;
+  /* Then we define how is distributed the remaining space */
+  justify-content: space-around;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sidebar {
+  min-height: calc(100vh - 49px);
+  z-index: 999;
+  left: 0;
+  top: 70px;
+  bottom: 0;
+  background-color: #000;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+  position: absolute;
+}
+
+.wrapper {
+  position: relative;
+}/*# sourceMappingURL=basic-layout.component.css.map */

@@ -1,0 +1,117 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+<div class="container-fluid">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/data-source/list">Data Source</a></li>
+      <li class="breadcrumb-item active">Base de donnée</li>
+    </ol>
+  </nav>
+
+<div class="mb-4">
+    <div style="font-size: 0.875rem;font-weight: 700;"><i class="random-info"></i> Configuration de la source de donnée type base de donnée</div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+<div class="row">
+        <div class="form-group col-6">
+            <label for="nom">Nom Connexion</label>
+            <input type="text" class="form-control" id="name" placeholder="" required formControlName="name">
+            <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.name.invalid && (this.f.name.dirty || this.f.name.touched)">
+              <span class="alert-icon"><span class="sr-only">Danger</span></span>
+              <p *ngIf="this.f.name.errors?.required">Le champ nom connexion est obligatoire.</p>
+            </div>
+        </div>
+
+        <div class="form-group col-6">
+          <label for="exampleFormControlSelect2">Type de Base de données</label>
+          <select class="custom-select" id="dbtype" formControlName="dbtype">
+            <option *ngFor="let dbtype of listDBtypes" [value]="dbtype">{{dbtype}}</option>
+          </select>
+          <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.dbtype.invalid && (this.f.dbtype.dirty || this.f.dbtype.touched)">
+            <span class="alert-icon"><span class="sr-only">Danger</span></span>
+            <p *ngIf="this.f.dbtype.errors?.required">Veuillez choisir un type de base de donnée parmi la liste.</p>
+          </div>
+        </div>
+
+        <div class="form-group col-6">
+          <label for="nom">Nom  de la Base de données</label>
+          <input type="text" class="form-control" id="nom" placeholder="" required formControlName="dbname">
+          <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.dbname.invalid && (this.f.dbname.dirty || this.f.dbname.touched)">
+            <span class="alert-icon"><span class="sr-only">Danger</span></span>
+            <p *ngIf="this.f.dbname.errors?.required">Le champ data base name est obligatoire.</p>
+          </div>
+      </div>
+
+      <div class="form-group col-6">
+        <label for="nom">Host</label>
+        <input type="text" class="form-control" id="host" placeholder="" required formControlName="host">
+        <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.host.invalid && (this.f.host.dirty || this.f.host.touched)">
+          <span class="alert-icon"><span class="sr-only">Danger</span></span>
+          <p *ngIf="this.f.host.errors?.required">Le champ host est obligatoire.</p>
+        </div>
+    </div>
+
+    <div class="form-group col-6">
+      <label for="nom">Port</label>
+      <input type="text" class="form-control" id="nom" placeholder="" required formControlName="port">
+      <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.port.invalid && (this.f.port.dirty || this.f.port.touched)">
+        <span class="alert-icon"><span class="sr-only">Danger</span></span>
+        <p *ngIf="this.f.port.errors?.required">Le champ port est obligatoire.</p>
+      </div>
+   </div>
+       
+
+   <div class="form-group col-6">
+    <label for="nom">User</label>
+    <input type="text" class="form-control" id="nom" placeholder="" required formControlName="user">
+    <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.user.invalid && (this.f.user.dirty || this.f.user.touched)">
+      <span class="alert-icon"><span class="sr-only">Danger</span></span>
+      <p *ngIf="this.f.user.errors?.required">Le champ user est obligatoire.</p>
+    </div>
+ </div>
+
+
+ <div class="form-group col-6">
+  <label for="nom">Password</label>
+  <input type="text" class="form-control" id="nom" placeholder="" required formControlName="password">
+  <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.password.invalid && (this.f.password.dirty || this.f.password.touched)">
+    <span class="alert-icon"><span class="sr-only">Danger</span></span>
+    <p *ngIf="this.f.password.errors?.required">Le champ password est obligatoire.</p>
+  </div>
+</div>
+
+<div class="form-group col-6">
+  <label for="nom">Description</label>
+  <input type="text" class="form-control" id="nom" placeholder="" required formControlName="description">
+  <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.description.invalid && (this.f.description.dirty || this.f.description.touched)">
+    <span class="alert-icon"><span class="sr-only">Danger</span></span>
+    <p *ngIf="this.f.description.errors?.required">Le champ description est obligatoire.</p>
+  </div>
+</div>
+</div>
+<div class="alert alert-danger alert-sm" role="alert" *ngIf="error">
+  <span class="alert-icon"><span class="sr-only">Danger</span></span>
+  <p>{{error}}.</p>
+</div>
+    
+
+      
+        <div class="align-center">
+          <button [disabled]="!form.valid" type="submit" class="btn btn-primary m-1">Créer</button>
+          <button class="btn btn-light">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+ 
+
+
+
+
+
+  

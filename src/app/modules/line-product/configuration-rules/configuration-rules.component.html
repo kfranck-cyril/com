@@ -1,0 +1,24 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+
+<div class="container-fluid">
+
+
+  <ng-container  *ngIf="viewListRule">
+
+    <app-list-rules (sendEventValueViewLineProduct)="updateViewTableOrAdd($event)"></app-list-rules>
+  </ng-container>
+
+  <ng-container *ngIf="viewAddConfigRule">
+   
+
+    <app-add-rules (sendEventValueViewLineProduct)="updateViewTableOrAdd($event)"></app-add-rules>
+
+  </ng-container>
+
+  <ng-container *ngIf="viewEditConfigRule">
+   
+    <app-update-rules (sendEventValueViewLineProduct)="updateViewTableOrAdd($event)"></app-update-rules>
+
+  </ng-container>
+</div>
+

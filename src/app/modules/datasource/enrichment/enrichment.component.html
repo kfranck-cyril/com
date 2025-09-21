@@ -1,0 +1,114 @@
+
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+
+<div class="container-fluid">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/data-source/list">Data Source</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Enrichissement</li>
+    </ol>
+  </nav>
+
+
+  <div class="mb-4">
+    <div style="font-size: 0.875rem;font-weight: 700;"><i class="random-info"></i> Configuration de la source de donnée de fichier</div>
+</div>
+
+
+<div class="card">
+    <div class="alert alert-danger alert-sm" role="alert" *ngIf="error">
+        <span class="alert-icon"
+          ><span class="sr-only">Danger</span></span
+        >
+        <p>{{ error }}.</p>
+      </div>
+  <div class="row">
+    <div class="col-6">
+      <div class="card-body">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="text-start">
+            <button [disabled]="!form.valid" type="submit" class="btn btn-primary m-1">Créer</button>
+            <button (click)="onCancel()" class="btn btn-light">Annuler</button>
+            <div
+             *ngIf="loadingGetfileDetail"
+            class="spinner-border"
+            role="status"
+          >
+            <span class="sr-only">Chargement...</span>
+          </div>
+          </div>
+          <div class="form-group">
+              <label for="nom">Nom de la table</label>
+              <input type="text" class="form-control" id="nom" placeholder="" required formControlName="name_table">
+              <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.name_table.invalid && (this.f.name_table.dirty || this.f.name_table.touched)">
+                <span class="alert-icon"><span class="sr-only">Danger</span></span>
+                <p *ngIf="this.f.name_table.errors?.required">Le champ nom connexion est obligatoire.</p>
+              </div>
+            </div>
+    
+            <div class="form-group">
+              <label for="nom">Fichier</label>
+              <input type="file"(change)="onFileSelected($event)" class="form-control" id="nom" placeholder="" required formControlName="fichier">
+              <div class="alert alert-danger alert-sm" role="alert" *ngIf="this.f.fichier.invalid && (this.f.fichier.dirty || this.f.fichier.touched)">
+                <span class="alert-icon"><span class="sr-only">Danger</span></span>
+                <p *ngIf="this.f.fichier.errors?.required">Le champ nom connexion est obligatoire.</p>
+              </div>
+            </div>
+       
+        
+    
+        </form>
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="card-body">
+        <div class="text-end">
+          <button  type="button" (click)="valider()" class="btn btn-primary m-1">valider</button>
+          <div
+          *ngIf="loadingCreationTable"
+         class="spinner-border"
+         role="status"
+       >
+         <span class="sr-only">Chargement...</span>
+       </div>
+        </div>
+        <table class="table table-striped">
+          <caption></caption>
+          <thead>
+            <tr>
+                <th scope="col">Nom Colonne</th>
+  
+              <th scope="col">Type</th>
+  
+            </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tableColumn of tableColumns;let i = index">
+                  <td>
+                     {{tableColumn.name}}
+                   </td>
+             
+                    <td> 
+                      
+                      <select [(ngModel)]="tableColumns[i].type" class="custom-select" id="dbtype" >
+                        <option *ngFor="let type of propertyTypes" [value]="type">{{type}}</option>
+                      </select>
+                  </td>
+            
+              </tr>
+  
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+   
+
+
+  </div>
+</div>
+
+
+
+

@@ -1,0 +1,364 @@
+<div class="row">
+    <div class="col-12">
+      <div class="form-group mt-3 mx-3">
+        <label for="nom">La ligne de produits choisie</label>
+        <input
+          disabled
+          type="text"
+          class="form-control"
+          name="libelleLineProduct"
+          id="nom"
+          [(ngModel)]="libelleLineProduct"
+        />
+      </div>
+
+      <div class="card">
+        <div class="card-header">Source principale</div>
+
+        <div class="card-body">
+          <form
+            [formGroup]="addFormDatasourceLineproduct"
+            (ngSubmit)="onAddDataSourceLineProduct()"
+          >
+            <div
+              class="alert alert-danger alert-sm"
+              role="alert"
+              *ngIf="error_primary_data_source"
+            >
+              <span class="alert-icon"
+                ><span class="sr-only">Danger</span></span
+              >
+              <p>{{ error_primary_data_source }}.</p>
+            </div>
+            <div
+              [ngClass]="{ deactive: isShowViewPrincipalDataSource }"
+              class="row"
+            >
+              <div class="col">
+                <div class="form-group">
+                  <label for="nom"
+                    >Choisir une connexion a la base de donnéees</label
+                  >
+                  <select
+                    class="custom-select"
+                    id="exampleFormControlSelect1"
+                    name="exampleFormControlSelect1"
+                    formControlName="connexion_name"
+                    (ngModelChange)="onDataSourceSelected()"
+                  >
+                    <option
+                      *ngFor="let dataSourceResult of dataSourceResults"
+                      [value]="dataSourceResult.id"
+                    >
+    
+                      {{ dataSourceResult.name }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div class="col">
+                <div class="form-group">
+                  <label for="nom">Choisir une table</label>
+                  <select
+                    class="custom-select"
+                    id="exampleFormControlSelect1"
+                    name="exampleFormControlSelect1"
+                    formControlName="source_table"
+                  >
+                    <option
+                      *ngFor="let dataSourceTable of dataSourceTable"
+                      [value]="dataSourceTable.name"
+                    >
+                      {{ dataSourceTable.name }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div  *ngIf="userService.canAddAPrimaryDataSourceOnProductLine()" class="col-2">
+                <button
+               
+                  [disabled]="!addFormDatasourceLineproduct.valid"
+                  type="submit"
+                  class="btn btn-primary mt-3"
+                >
+                  <i class="icon-Add"> </i> Ajouter
+                </button>
+                <div
+                *ngIf="loaderPrimaryDataSource"
+                class="spinner-border"
+                role="status"
+              >
+                <span class="sr-only">Chargement...</span>
+              </div>
+              </div>
+            </div>
+          </form>
+
+          <div class="row">
+            <div class="col-12">
+              <table class="table table-striped">
+                <caption></caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Data Source</th>
+                    <th scope="col">Tables</th>
+                    <th *ngIf="userService.canDeleteANeverUsedPrimaryDataSourceOnProductLine()">Actions</th>
+                  </tr>
+                </thead>
+                <tbody
+                  *ngIf="
+                    principalDataSource?.data_source_name != null ||
+                    principalDataSource?.source_table_name != null
+                  "
+                >
+                  <tr>
+                    <td>
+                      {{ principalDataSource.data_source_name }}
+                    </td>
+                    <td>
+                      {{ principalDataSource.source_table_name }}
+                    </td>
+
+                    <td *ngIf="userService.canDeleteANeverUsedPrimaryDataSourceOnProductLine()">
+                      <i
+                        [swal]="{
+                          title: 'Confirmation',
+                          text: 'Etes-vous sûr de vouloir supprimer cet élément ?',
+                          showCancelButton: true
+                        }"
+                        (confirm)="
+                          onRemoveLineProductPrincipalDataSource(
+                            principalDataSource.id
+                          )
+                        "
+                        class="icon-delete pointer"
+                      >
+                      </i>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div
+                *ngIf="
+                  principalDataSource == undefined ||
+                  principalDataSource!.data_source_name == null ||
+                  principalDataSource!.source_table_name == null
+                "
+                class="d-flex justify-content-center"
+              >
+                Donnée Vide
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="card"
+        [ngClass]="{ deactive: isShowViewSecondaryDataSource }"
+      >
+        <div class="card-header">Source secondaire</div>
+        <div class="card-body">
+          <form
+            [formGroup]="addFormSecondaryDatasourceLineproduct"
+            (ngSubmit)="onSubmitSecondaryDatasourceLineProduct()"
+          >
+            <div
+              class="alert alert-danger alert-sm"
+              role="alert"
+              *ngIf="error_secondary_data_source"
+            >
+              <span class="alert-icon"
+                ><span class="sr-only">Danger</span></span
+              >
+              <p>{{ error_secondary_data_source }}.</p>
+            </div>
+            <div class="row">
+              <div class="col-2">
+                <div class="form-group">
+                  <label for="exampleFormControlSelect1">Source</label>
+                  <select
+                    class="custom-select"
+                    id="exampleFormControlSelect1"
+                    name="connexion_name"
+                    formControlName="connexion_name"
+                    (ngModelChange)="onDataSourceSecondarySelected()"
+                  >
+                    <option
+                      *ngFor="let dataSourceResult of dataSourceResults"
+                      [value]="dataSourceResult.id"
+                    >
+                      {{ dataSourceResult.name }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-group">
+                  <label for="exampleFormControlSelect1">Table</label>
+                  <select
+                    class="custom-select"
+                    id="exampleFormControlSelect1"
+                    name="source_tables"
+                    formControlName="source_table"
+                    (ngModelChange)="onTableSecondarySelected()"
+                  >
+                    <option
+                      *ngFor="
+                        let dataSourceTable of dataSourceTableSecondary
+                      "
+                      [value]="dataSourceTable.name"
+                    >
+                      {{ dataSourceTable.name }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-group">
+                  <label for="exampleFormControlSelect1"
+                    >Clé jointure</label
+                  >
+                  <select
+                    class="custom-select"
+                    id="exampleFormControlSelect1"
+                    name="key_join_secondary"
+                    formControlName="key_join_secondary"
+                  >
+                    <option
+                      *ngFor="let item of tableFieldSecondary"
+                      [value]="item"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-group">
+                  <label for="exampleFormControlSelect1">Pivot</label>
+                  <select
+                    class="custom-select"
+                    id="exampleFormControlSelect1"
+                    name="key_join_primary"
+                    formControlName="key_join_primary"
+                  >
+                    <option
+                      *ngFor="let item of tableFieldPrimary"
+                      [value]="item"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-2">
+                <div
+                  class="form-group"
+                  style="display: flex; flex-direction: column"
+                >
+                  <label for="nom">Colonnes</label>
+                  <p-autoComplete
+                    name="selectedColonne"
+                    formControlName="selectedColonne"
+                    [suggestions]="filteredColonne"
+                    (completeMethod)="filterColonne($event)"
+                    field="name"
+                    [multiple]="true"
+                  >
+                  </p-autoComplete>
+                </div>
+              </div>
+              <div class="col-2">
+                <button
+                *ngIf="userService.canAddASecondaryDataSourceOnProductLine()"
+                  [disabled]="!addFormSecondaryDatasourceLineproduct.valid"
+                  type="submit"
+                  class="btn btn-primary mt-3"
+                >
+                  <i class="icon-Add"> </i> Ajouter
+                </button>
+              </div>
+              <div
+                *ngIf="loaderSecondaryDataSource"
+                class="spinner-border"
+                role="status"
+              >
+                <span class="sr-only">Chargement...</span>
+              </div>
+            </div>
+          </form>
+
+          <div class="row">
+            <div class="col-12">
+              <table class="table table-striped">
+                <caption></caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Data Source</th>
+                    <th scope="col">Tables</th>
+                    <th scope="col">Clé Join</th>
+                    <th scope="col">Clé Primaire</th>
+                    <th scope="col">Colonne</th>
+                    <th *ngIf="userService.canDeleteASecondaryDataSourceOnProductLine()" scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="principalDataSource != undefined">
+                  <tr
+                    *ngFor="
+                      let item_secondary_data_source of principalDataSource.secondary_data_source
+                    "
+                  >
+                    <td>
+                      {{ item_secondary_data_source.data_source_name }}
+                    </td>
+                    <td>
+                      {{ item_secondary_data_source.source_table_name }}
+                    </td>
+                    <td>
+                      {{ item_secondary_data_source.source_key_name }}
+                    </td>
+                    <td>
+                      {{
+                        item_secondary_data_source.principal_source_key_name
+                      }}
+                    </td>
+                    <td>
+                      {{ item_secondary_data_source.colonnes }}
+                    </td>
+                    <td>
+                      <i
+                      *ngIf="userService.canDeleteASecondaryDataSourceOnProductLine()"
+                        [swal]="{
+                          title: 'Confirmation',
+                          text: 'Etes-vous sûr de vouloir supprimer cet élément ?',
+                          showCancelButton: true
+                        }"
+                        (confirm)="
+                          onRemoveLineProductSecondaryDataSource(
+                            item_secondary_data_source.id
+                          )
+                        "
+                        class="icon-delete pointer"
+                      >
+                      </i>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div  class="" style="position: relative;">
+    <button
+      type="button"
+      (click)="goToTabConfigurationColumn()"
+      class="btn btn-primary btn-icon btn-lg" style="position: absolute; top: -500px; right: -40px;"
+    >
+      <span class="sr-only">Icon</span>
+      <span class="icon icon-arrow-next" aria-hidden="true"></span>
+    </button>
+  </div>

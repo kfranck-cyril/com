@@ -1,0 +1,25 @@
+.test_failed {
+  background-color: rgba(205, 60, 20, 0.2);
+  border: 0.125rem solid #CD3C14;
+}
+
+.test_sucess {
+  background-color: rgba(50, 200, 50, 0.2);
+  border: 0.125rem solid #32C832;
+}
+
+.testpage-form .input-group label {
+  display: block;
+}
+
+.testpage-form .btn {
+  margin-top: 25px;
+  margin-left: 0 !important;
+  width: 100%;
+}
+
+.dateTest {
+  display: block;
+  width: 100%;
+  font-size: 20px;
+}/*# sourceMappingURL=control-page-test-item.component.css.map */

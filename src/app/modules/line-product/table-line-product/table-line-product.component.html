@@ -1,0 +1,161 @@
+<div class="row">
+  <ng-container *ngIf="isShowAlertErrorViewLineProduct">
+    <div class="col-12 px-3">
+      <div class="alert alert-danger" role="alert">
+        <span class="alert-icon"><span class="sr-only">Danger</span></span>
+        <p>Veuillez selectionné une ligne de produit</p>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<div class="card">
+  <div class="alert alert-danger alert-sm" role="alert" *ngIf="error">
+    <span class="alert-icon"><span class="sr-only">Danger</span></span>
+    <p>{{ error }}.</p>
+  </div>
+  <div class="d-flex bd-highligh">
+    <div class="form-inline p-2 flex-grow-1 bd-highlight">
+      Rechercher:
+      <input
+        class="form-control ml-2"
+        type="text"
+        name="searchTerm"
+        [(ngModel)]="lineProductService._searchTerm"
+      />
+      <div
+        *ngIf="lineProductService._loading | async"
+        class="spinner-border"
+        role="status"
+      >
+        <span class="sr-only">Chargement...</span>
+      </div>
+      <span class="ml-3" *ngIf="lineProductService._loading | async"
+        >Chargement...</span
+      >
+    </div>
+    <div class="p-2 bd-highlight">
+      <a *ngIf="userService.canAddANewProductLine()" (click)="redirectToAddLineProduct()" class="btn btn-primary"
+        >Ajouter une nouvelle ligne de produits</a
+      >
+    </div>
+  </div>
+
+  <div class="card-body">
+    <table class="table table-striped">
+      <caption></caption>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">Ligne de produits</th>
+          <th scope="col">Hiérachie</th>
+          <th scope="col">Statut</th>
+          <th *ngIf="userService.canEditAproductLine()  || userService.canDeleteComputedFieldToDataSourceOnANeverUsedProductLine()"  scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let lineProduct of lineProducts | async">
+          <td>
+            <div class="custom-control custom-radio">
+              <input
+                class="custom-control-input"
+                type="radio"
+                name="gridRadios"
+                id="radio{{ lineProduct.id }}"
+                [value]="lineProduct"
+                (click)="onRadioClick(lineProduct)"
+                [checked]="lineProduct.id == selected"
+              />
+              <label
+                class="custom-control-label"
+                for="radio{{ lineProduct.id }}"
+              ></label>
+            </div>
+          </td>
+          <td>
+            <ngb-highlight
+              [result]="lineProduct.product_line_label"
+              [term]="lineProductService._searchTerm"
+            ></ngb-highlight>
+          </td>
+          <td>{{ lineProduct.hierachies }}</td>
+          <td>
+            <span
+
+            *ngIf="lineProduct.active == true "
+            class="badge badge-success"
+            >
+              activée</span
+            >
+
+            <span
+
+            *ngIf="lineProduct.active == false "
+            class="badge badge-danger"
+            >
+              désactivée</span
+            >
+          </td>
+          <td>
+            <img
+            *ngIf="userService.canEditAproductLine()"
+              class="pointer"
+              (click)="editLineProduct(lineProduct)"
+              style="height: 18px; width: 18px"
+              src="./assets/img/pencil.png"
+              alt=""
+              srcset=""
+            />
+
+            <i
+            *ngIf="userService.canDeleteComputedFieldToDataSourceOnANeverUsedProductLine()"
+              [swal]="{
+                title: 'Confirmation',
+                text: 'Etes-vous sûr de vouloir supprimer cet élément ?',
+                showCancelButton: true
+              }"
+              (confirm)="removeLineProduct(lineProduct)"
+              class="icon-delete pointer"
+            >
+            </i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="(total | async) == 0" class="d-flex justify-content-center">
+      Donnée Vide
+    </div>
+
+    <div class="d-flex justify-content-between p-2">
+      <ngb-pagination
+        [collectionSize]="(total | async)!"
+        [(page)]="lineProductService._page"
+        [pageSize]="lineProductService._pageSize"
+      >
+      </ngb-pagination>
+
+      <select
+        class="custom-select"
+        style="width: auto"
+        name="pageSize"
+        [(ngModel)]="lineProductService._pageSize"
+      >
+        <option [ngValue]="2">2 éléments page</option>
+        <option [ngValue]="4">4 éléments par page</option>
+        <option [ngValue]="6">6 éléments par page</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+  <div class="" style="position: relative;">
+  <button
+    type="button"
+    (click)="goToTabDataSource()"
+    class="btn btn-primary btn-icon btn-lg" style="position: absolute; top: -300px; right: -40px;"
+  >
+    <span class="sr-only">Icon</span>
+    <span class="icon icon-arrow-next" aria-hidden="true"></span>
+  </button>
+</div>

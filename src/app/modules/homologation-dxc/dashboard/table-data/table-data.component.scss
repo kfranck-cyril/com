@@ -1,0 +1,53 @@
+ 
+.tr-select {
+    background-color: #c6c1c1 !important;
+  }
+  
+  .section-kpi-perfglob-used.color-green {
+    background-color: #32c832;
+    padding: 24px 0px;
+  }
+  
+  .image-user{
+    margin: 12px 0px;
+    text-align: center;
+  }
+  
+  .image-user img {
+    height: auto;
+    width: 502px;
+  }
+
+  
+
+  // .td-img img{
+  //   width: 20px ; 
+  //   height: 20px;
+  // }
+
+  // @media screen and (min-width: 1200px) {
+  //   .detail-list-table{
+  //     font-size: 11px;
+  //   }
+    .table-button{
+      margin: 32px 1px;
+    }
+
+  //   .td-img{
+  //     margin: 0px;
+  //   }
+  //   .detail-list-table.ng-star-inserted {
+  //     font-size: 1rem;
+  //   }
+
+  //   .td-img img{
+  //     width: 15px; 
+  //     height: auto;
+  //   }
+  // }
+//0.6
+
+.deactive {
+  opacity: 0.5;
+  pointer-events: none;
+}

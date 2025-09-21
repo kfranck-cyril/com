@@ -1,0 +1,11 @@
+<div class="container-fluid">
+    <h1>Hiérarchie</h1>
+    <ng-container *ngIf="isViewTableListHierarchie">
+        <app-table-list-hierarchie (sendEventValueViewLineHierarchie)="updateViewTableOrAddLineHierarchie($event)"></app-table-list-hierarchie>
+    </ng-container>
+    <ng-container *ngIf="isViewAddNewHierarchie">
+        <app-add-new-hierarchie (sendEventValueViewLineHierarchie)="updateViewTableOrAddLineHierarchie($event)"></app-add-new-hierarchie>
+    </ng-container>
+    
+         
+</div>

@@ -1,0 +1,277 @@
+  
+  
+  
+      <div
+      class="card">
+      <div class="card-header"> Données provenant d’une base de données</div>
+      <div class="card-body">
+        <form
+          [formGroup]="formFromDatabase"
+          (ngSubmit)="onSubmitFromDatabase()"
+        >
+          <div
+            class="alert alert-danger alert-sm"
+            role="alert"
+            *ngIf="error"
+          >
+            <span class="alert-icon"
+              ><span class="sr-only">Danger</span></span
+            >
+            <p>{{ error }}.</p>
+          </div>
+      
+      
+          <div class="row">
+            <div class="col-3">
+
+
+        
+              <ng-container  *ngIf="loaderSelectPropertyDetails==true else uiConfigurationColumn" >
+                <div class="spinner-border text-white" role="status">
+                  <span class="sr-only">Loading...</span>
+                </div>
+              </ng-container >
+              <ng-template  #uiConfigurationColumn>
+                <div class="form-group">
+                  <label for="exampleFormControlSelect1">Colonne Parametrable</label>
+                  <select
+                    class="custom-select"
+                    id="exampleFormControlSelect1"
+                    name="col_parametrable"
+                    formControlName="col_parametrable"
+                    (ngModelChange)="onSelectColParametrable()"
+                  >
+                    <option
+                      *ngFor="let columnParametrable of selectPropertyDetails"
+                      [value]="columnParametrable.label"
+                    >
+                      {{ columnParametrable.label }}
+                    </option>
+                  </select>
+                </div>
+              </ng-template >
+
+            
+            </div>
+            <div class="col-3">
+              <div class="form-group">
+                <label for="exampleFormControlSelect1">Type</label>
+                <select
+                  class="custom-select"
+                  id="exampleFormControlSelect1"
+                  name="type_colonne"
+                  formControlName="type_colonne"
+                >
+                  <option
+                    *ngFor="let type_column of type_columns"
+                    [value]="type_column">
+                    {{ type_column }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="col-3">
+
+              <ng-container  *ngIf="loaderDataSourceWithParams==true else uiDataSourceWithParams" >
+                <div class="spinner-border text-white" role="status">
+                  <span class="sr-only">Loading...</span>
+                </div>
+              </ng-container >
+
+              <ng-template #uiDataSourceWithParams>
+                <div class="form-group">
+                  <label for="exampleFormControlSelect1">Source</label>
+                  <select
+                    class="custom-select"
+                    id="exampleFormControlSelect1"
+                    name="connexion_name"
+                    formControlName="connexion_name"
+                    (ngModelChange)="onDataSourceSelected()"
+                  >
+                    <option
+                      *ngFor="let dataSourceResult of dataSourceResults"
+                      [value]="dataSourceResult.id">
+                      {{ dataSourceResult.name }}
+                    </option>
+                  </select>
+                </div>
+              </ng-template>
+             
+              </div>
+
+              <div class="col-3">
+                <div class="form-group">
+                  <label for="exampleFormControlSelect1">Table</label>
+                  <select
+                    class="custom-select"
+                    id="exampleFormControlSelect1"
+                    name="source_table"
+                    formControlName="source_table"
+                    (ngModelChange)="onTableSelected()"
+                  >
+                    <option
+                      *ngFor="
+                        let dataSourceTable of dataSourceTables
+                      "
+                      [value]="dataSourceTable.name"
+                    >
+                      {{ dataSourceTable.name }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+            <div
+              *ngIf="loaderDataFromDatabase"
+              class="spinner-border"
+              role="status"
+            >
+              <span class="sr-only">Chargement...</span>
+            </div>
+          </div>
+
+
+
+          <div class="row">
+
+            
+
+            <div class="col-6">
+              <div class="form-group">
+                <label for="exampleFormControlSelect1">Colonne Source</label>
+                <select
+                  class="custom-select"
+                  id="exampleFormControlSelect1"
+                  name="colonne_source"
+                  formControlName="colonne_source"
+                  (ngModelChange)="onColonneSelected()"
+                >
+                  <option
+                    *ngFor="
+                      let colonneField of colonneFields
+                    "
+                    [value]="colonneField"
+                  >
+                    {{ colonneField }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group"  style="display: flex; flex-direction: column">
+                <label for="exampleFormControlSelect1">Valeurs</label>
+                <p-multiSelect [options]="colonneValueFields" formControlName="selected_value" optionLabel="label"></p-multiSelect>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row justify-content-end">
+
+            <div *ngIf="loaderDataSourceSelected" class="spinner-border text-secondary" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+
+            <div *ngIf="loaderTableSelected" class="spinner-border text-secondary" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+
+            <div *ngIf="loaderColonneSelected" class="spinner-border text-secondary" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+
+            <div *ngIf="loaderPostAddFromDataBase" class="spinner-border text-secondary" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+            
+            <div class="col-2 d-flex justify-content-end">
+              <button
+              *ngIf="userService.canAddSettingsToDataSourceOnProductLine()"
+              [disabled]="!formFromDatabase.valid"
+              type="submit"
+              class="btn btn-primary mt-1"
+            >
+              <i class="icon-Add"> </i> Ajouter
+            </button>
+            </div>
+         
+          </div>
+
+          <div class="row">
+            <div class="col-12">
+              <table class="table table-striped">
+                <caption></caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Colonne Parametrable</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Source</th>
+                    <th scope="col">Table</th>
+                    <th scope="col">Colonne Source</th>
+                    <th scope="col">Valeurs</th>
+                    <th *ngIf="userService.canDeleteSettingsToDataSourceOnANeverUsedProductLine()" scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="dataFromDataBases != undefined">
+                  <tr
+                    *ngFor="
+                      let dataFromDataBase of dataFromDataBases
+                    "
+                  >
+                    <td>
+                      {{ dataFromDataBase.params.colone_parametrable }}
+                    </td>
+                    <td>
+                      {{ dataFromDataBase.params.type_column }}
+                    </td>
+                    <td>
+                      {{ dataFromDataBase.params.connexion_name }}
+                    </td>
+                    <td>
+                      {{
+                        dataFromDataBase.params.table_name
+                      }}
+                    </td>
+                    <td>
+                      {{
+                        dataFromDataBase.params.column_source
+                      }}
+                    </td>
+                    <td>
+                      <div style="width: 300px;">
+                        {{ dataFromDataBase.params.valeurs }}
+                      </div>
+                    
+                    </td>
+                    <td  *ngIf="userService.canDeleteSettingsToDataSourceOnANeverUsedProductLine()">
+                      <i
+
+                     
+                        [swal]="{
+                          title: 'Confirmation',
+                          text: 'Etes-vous sûr de vouloir supprimer cet élément ?',
+                          showCancelButton: true
+                        }"
+                        (confirm)="
+                        onRemoveConfigDataSource(
+                            dataFromDataBase.id
+                          )
+                        "
+                        class="icon-delete pointer"
+                      >
+                      </i>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        
+
+          
+        </form>
+    
+    
+      </div>
+    </div>
+  

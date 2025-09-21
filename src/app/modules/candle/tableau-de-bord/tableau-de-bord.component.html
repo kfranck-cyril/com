@@ -1,0 +1,49 @@
+<ngx-ui-loader></ngx-ui-loader>
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+<div class="container-fluid">
+
+    <div class="controle-search-wrapper mb-4">
+        <div class="card br-ctl">
+            <div class="card-body">
+                <form class="row g-3">
+                    <div class="col-auto">
+                        <select class="form-select" aria-label="controle frequence" name="frequence" [(ngModel)]="freqCtl" >
+                            <option *ngFor="let freq of frequence"  value="{{freq.value}}">{{freq.text}}</option>
+                            
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                      <button type="submit" class="btn btn-primary" (click)="searchControl()">Rechercher</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <app-loader *ngIf="loader"></app-loader>
+    <div *ngIf="!loader">
+        <div class="controle-list-wrapper" *ngIf="!resultNoData">
+            <div class="row">
+                <div class="col-4" *ngFor="let ctl of controleList">
+                    <app-grid-controle-item 
+                    [testsFailed]="ctl.number_test_failed"
+                    [testsSuccess]="ctl.number_test_success"
+                    [testsTotal]="ctl.number_tests"
+                    [ref]="ctl.reference"
+                    [cname]="ctl.controle_name"
+                    [cid]="ctl.controle_id"
+                    [misajour]="ctl.mise_a_jour"
+                     ></app-grid-controle-item>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="waiting-search" *ngIf="resultNoData && !loader">
+        <p>Aucune donnée pour cette recherche.</p>
+        <img src="../../../../assets/img/searching-icon.png" alt="">
+    </div>
+
+    
+    
+ 
+</div>

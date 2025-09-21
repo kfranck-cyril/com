@@ -1,0 +1,24 @@
+[
+    {
+        "id":1,
+        "product": "MCP",
+        "type":"Commission",
+        "hierarchie":"Commission -> Commission MCP Telco",
+        "active":true
+    },
+    {
+        "id":2,
+        "product": "RMS",
+        "type":"Commission",
+        "hierarchie":"Commission -> Commission MCP Partenaire",
+        "active":true
+    },
+    {
+        "id":3,
+        "product": "RMS",
+        "type":"Commission",
+        "hierarchie":"Commission -> Commission MCP Partenaire",
+        "active":false
+    }
+
+]

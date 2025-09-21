@@ -1,0 +1,466 @@
+<div
+
+class="container"
+>
+<button
+  type="button"
+  (click)="redirectListRules()"
+  class="btn btn-secondary btn-icon btn-sm mt-1"
+>
+  <span class="sr-only">Icon</span>
+  <span class="icon icon-arrow-previous" aria-hidden="true"></span> &nbsp; &nbsp;Retour à la liste
+</button>
+<div class="mt-3">
+  <div style="font-size: 0.875rem;font-weight: 700;"> <i class="random-info"></i> Ajouter une nouvelle règle pour <span style="color:#527edb;">{{currentLineProduct}}</span></div>
+</div>
+<div class="row ">
+<div class="col-12">
+
+<div *ngIf="isShowMessageErrorCreateRule" class="alert alert-danger" role="alert">
+  <span class="alert-icon"><span class="sr-only">Danger</span></span>
+  <p>Désolé ! L'opération demandée n\'a pas été effectuée correctement, veuillez réessayer plus tard</p>
+</div>
+
+</div>
+  
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+       
+          Libelle de la règle
+        
+        </div>
+
+      <div class="card-body">
+        <div class="form-group">
+          <input
+            type="text"
+            [(ngModel)]="name_regle"
+            class="form-control"
+            id="nom"
+            placeholder=""
+          />
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="d-flex">
+   Colonnes agregées
+
+      <button
+        type="button"
+        (click)="ajouterChamp()"
+        style="border-radius: 100px; height: 30px;position: absolute;left: 170px;/*! right: -40px; */top: 10px;"
+        class="btn btn-primary btn-icon">
+        <span class="sr-only">Icon</span>
+        <span class="icon icon-Add"></span>
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div *ngFor="let champ of champs; let i = index" class="row">
+      <div class="col-5">
+        <div class="form-group">
+          <label for="exampleFormControlSelect1">Fonction</label>
+          <select
+            [(ngModel)]="champ.function"
+ 
+            class="custom-select"
+            id="exampleFormControlSelect1"
+          >
+            <option value="SUM">SUM</option>
+            <option value="AVG">AVG</option>
+            <option value="COUNT">COUNT</option>
+            <option value="COUNT DISTINCT">COUNT DISTINCT</option>
+            <option value="MIN">MIN</option>
+            <option value="MAX">MAX</option>
+            <option value="CONCAT">CONCAT</option>
+            <option value="SUBSTRING">SUBSTRING</option>
+            <option value="LENGTH">LENGTH</option>
+            <option value="UPPER">UPPER</option>
+            <option value="LOWER">LOWER</option>
+            <option value="CURRENT_DATE">CURRENT_DATE</option>
+            <option value="YEAR">YEAR</option>
+            <option value="MONTH">MONTH</option>
+            <option value="ABS">ABS</option>
+            <option value="ROUND">ROUND</option>
+            <option value="FLOOR">FLOOR</option>
+            <option value="CAST">CAST</option>
+            <option value="TO_CHAR">TO_CHAR</option>
+            <option value="TO_DATE">TO_DATE</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="col-5">
+        <div class="form-group">
+          <label for="exampleFormControlSelect1">Champ</label>
+          <select
+            [(ngModel)]="champ.field"
+            class="custom-select"
+            id="exampleFormControlSelect1"
+          >
+            <option
+              *ngFor="let property of selectPropertyDetails"
+              [value]="property.label"
+            >
+              {{ property.label }}
+            </option>
+          </select> 
+        </div>
+      </div>
+      <div
+        style="
+          display: flex;
+          justify-content: center; /*! align-content: center; */
+          align-items: center;
+        "
+        class="col-2"
+      >
+        <button
+          type="button"
+          (click)="supprimerChamp(i)"
+          class="btn btn-inverse btn-danger"
+        >
+          Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="card">
+<div class="card-header">
+Filtrer
+</div>
+<div class="card-body">
+<div class="row">
+  <ng-container  *ngIf="isShowFilter==true else uiNoFieldFilter">
+    
+    <div class="col-12">
+      <div style="width: 100%" id="query-builder"></div>
+    </div>
+  </ng-container>
+    
+  <ng-template #uiNoFieldFilter>
+    <div class="col-12">
+      <p style="text-align: center;">Aucun Champ</p>
+    </div>
+  </ng-template>
+
+</div>
+</div>
+</div>
+
+  <div class="card">
+    <div class="card-header">
+    Filtrer Calculer
+    </div>
+    <div class="card-body">
+    <div class="row">
+      <ng-container  *ngIf="isShowFilterCalculer==true else uiNoFieldCalculate">
+        <div class="col-12" >
+          
+          <div style="width: 100%" id="query-builder-calculer"></div>
+        </div>
+      </ng-container>
+    
+      <ng-template #uiNoFieldCalculate>
+        <div class="col-12">
+          <p style="text-align: center;">Aucun Champ Calculé</p>
+        </div>
+    </ng-template>
+    </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+    <div class="d-flex mt-1">
+      Fréquence
+    </div>
+    </div>
+    
+      <div class="card-body">
+        <div class="row">
+          <div class="col-12">
+            <div class="form-group">
+              <label for="nom">Colonne </label>
+              <select
+                [(ngModel)]="frequence.colonne"
+                class="custom-select"
+                id="exampleFormControlSelect1"
+              >
+                <option
+                  *ngFor="let property of selectPropertyDetails"
+                  [value]="property.label"
+                >
+                  {{ property.label }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="form-group">
+            <label for="nom"> Date d'execution </label>
+            <input
+              type="date"
+              [(ngModel)]="frequence.next_execution_date"
+              class="form-control"
+              placeholder=""
+            />
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-4">
+          <div class="form-group">
+            <label for="nom">Type de frequence </label>
+            <select  (change)="onChangeFrequence($event)"
+              class="custom-select"
+              [(ngModel)]="frequence.frequency_type"
+              id="exampleFormControlSelect1"
+            >
+              <option *ngFor="let frequence of Type_de_frequence" value="{{frequence.value}}">{{frequence.label}}</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="form-group">
+            <label for="nom"> Intervalle </label>
+            <input
+              type="number"
+              (keypress)="onlyAllowNumbers($event)"
+              [(ngModel)]="frequence.interval"
+              class="form-control"
+              placeholder=""
+            />
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card bloc-card pt-1"> 
+            <div class="row">
+              <div class="col-6">
+                <div class="form-group d-flex">
+                  <p-inputSwitch [(ngModel)]="frequence.scan" [disabled]="frequence.frequency_type === 'biweekly'"/>
+                  <label for="nom" class="mx-2"> Scan </label>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="form-group d-flex">
+                  <p-inputSwitch [(ngModel)]="frequence.sliding" [disabled]="!frequence.scan || frequence.frequency_type === 'biweekly'"/> 
+                  <label for="nom" class="mx-2"> Sliding </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+          <div class="row" *ngIf="infosBiweekly">
+            <div class="col-6">
+              <div class="form-group"> 
+                <p-inputSwitch class="pt-3" [(ngModel)]="frequence.mid_month" />
+                <label for="nom"> Milieu du mois </label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group">
+                <p-inputSwitch [(ngModel)]="frequence.end_month" />
+                <label for="nom"> Fin du mois </label>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="row" *ngIf="infosMonthly">
+            <div class="col-12">
+              <div class="form-group">
+                <label for="nom"> Durée du mois </label>
+                <input
+                  type="number"
+                  [(ngModel)]="frequence.month_duration"
+                  class="form-control"
+                  placeholder=""
+                />
+              </div>
+            </div>
+          </div>
+          <div class="row" *ngIf="infosWeekly">
+            <div class="col-12">
+              <div class="form-group">
+                <label for="nom"> Durée de la semaine </label>
+                <input
+                  type="number"
+                  [(ngModel)]="frequence.week_duration"
+                  class="form-control"
+                  placeholder=""
+                />
+              </div>
+            </div>
+          </div> -->
+      </div>
+  </div>
+
+
+  <div class="card">
+    <div class="card-header">
+    Cible comission
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-12">
+          <p-autoComplete
+            [(ngModel)]="selectedGroupByColonne"
+            name="selectedGroupByColonne"
+            [suggestions]="filteredGroupColonnes"
+            (completeMethod)="filterGroupyColonne($event)"
+            [multiple]="true"
+          >
+          </p-autoComplete>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="card">
+    <div class="card-header">
+      <div class="d-flex">
+        Formule commission
+        
+          <button
+            type="button"
+            (click)="ajouterFormule()"
+            style="border-radius: 100px; height: 30px;position: absolute;left: 187px;/*! right: -40px; */top: 8px;"
+            class="btn btn-primary btn-icon">
+            <span class="sr-only">Icon</span>
+            <span class="icon icon-Add"></span>
+          </button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div *ngIf="isShowMessageErrorCreateRule" class="alert alert-danger" role="alert">
+        <span class="alert-icon"><span class="sr-only">Danger</span></span>
+        <p>Désolé aucun nombre n'est divisible par 0
+        </p>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="form-group">
+            <label for="exampleFormControlSelect1">Colonne </label>
+            <select
+              [(ngModel)]="fieldComission"
+              class="custom-select"
+              id="exampleFormControlSelect1"
+            >
+              <option
+                *ngFor="let property of champs"
+                [value]="property.field"
+              >
+                {{ property.field }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="row" *ngFor="let formule of formules; let i = index">
+        <!-- <div class="col-3">
+          <div class="form-group">
+            <label for="exampleFormControlSelect1">Champ</label>
+            <select
+              [(ngModel)]="fieldComission"
+              class="custom-select"
+              id="exampleFormControlSelect1"
+            >
+              <option
+                *ngFor="let property of champs"
+                [value]="property.field"
+              >
+                {{ property.field }}
+              </option>
+            </select>
+          </div>
+        </div> -->
+        <div class="col-4">
+          <div class="form-group">
+            <label for="exampleFormControlSelect1">Operateur</label>
+            <select
+              [(ngModel)]="formule.fieldComissionOperator"
+              class="custom-select"
+              id="exampleFormControlSelect1"
+            >
+              <option value="*">*</option>
+              <option value="+">+</option>
+              <option value="=">=</option>
+              <option value="/">/</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-5">
+          <div class="form-group">
+            <label for="nom">Valeur</label>
+            <input
+              type="number"
+              [(ngModel)]="formule.fieldComissionValue"
+              class="form-control"
+              id="nom"
+              placeholder=""
+            />
+          </div>
+        </div>
+        <div
+        style="
+          display: flex;
+          justify-content: center; /*! align-content: center; */
+          align-items: center;
+        "
+        class="col-2"
+      >
+        <button
+          type="button"
+          (click)="supprimerChampFormule(i)"
+          class="btn btn-inverse btn-danger"
+        >
+          Supprimer
+        </button>
+      </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="float-right mr-3 mb-5">
+      <button *ngIf="showButtonLoading" class="btn btn-primary" type="button" disabled>
+          <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          <span class="visually-hidden">Loading...</span>
+      </button>
+      <button
+      *ngIf="showButtonSubmit"
+        (click)="createRule()"
+        type="button"
+        class="btn btn-primary btn-lg"
+      >
+         Valider
+      </button>
+    </div>
+  </div>
+</div>
+
+<swal
+  #confirmSwal
+  title="Bravo"
+  icon="success"
+  (confirm)="goToViewListRule()"
+>
+</swal>
+
+
+  
+<!-- </div> -->

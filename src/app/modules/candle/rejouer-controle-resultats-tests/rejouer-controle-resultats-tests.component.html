@@ -1,0 +1,19 @@
+
+<div>
+
+</div>
+<table class="table mt-2 table-hover">
+    <caption></caption>
+    <thead class="bg-secondary">
+        <tr>                  
+          <th scope="col">Sorties</th>
+          <th scope="col">Valeurs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of resultatTests">
+            <td>{{item.label}}</td>
+            <td>{{item.value}}</td>
+        </tr>
+    </tbody>
+</table>

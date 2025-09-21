@@ -1,0 +1,13 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+<div class="container-fluid">
+    <ng-container  *ngIf="viewListControle">
+        <app-manage-controles-list (sendEventValueViewControle)="updateViewTableOrAdd($event)"></app-manage-controles-list>
+    </ng-container>
+    <ng-container  *ngIf="viewAddControle">
+        <app-manage-controles-add (sendEventValueViewControle)="updateViewTableOrAdd($event)"></app-manage-controles-add>
+    </ng-container>
+    <ng-container  *ngIf="viewEditControle">
+        <app-manage-controles-update (sendEventValueViewControle)="updateViewTableOrAdd($event)"></app-manage-controles-update>
+    </ng-container>
+</div>
+

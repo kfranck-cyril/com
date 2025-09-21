@@ -1,0 +1,97 @@
+
+<app-loader *ngIf="loadervisible" ></app-loader>
+
+  <div class="alert alert-info alert-sm mt-3" role="alert" style="margin-bottom: 0px !important; padding: 0px !important;">
+    <span class="alert-icon"><span class="visually-hidden">Info</span></span>
+    <p>Liste des tests</p>
+  </div>
+
+  
+  <div class="card p-4">
+    <div class="d-flex bd-highligh">
+      <div class="form-group form-inline flex-grow-1 bd-highlight">
+        
+        <input class="form-control" placeholder="Rechercher un test" type="text" [(ngModel)]="searchTerm" name="searchTerm" (input)="filterGlobal($event, 'contains')"/>
+      </div>
+      <div class="bd-highlight" *ngIf="userService.canAddATest()">
+        <a  class="btn btn-primary"
+        (click)="goToAddNewTest()"
+          >Ajouter un nouveau test</a
+        >
+      </div>
+    </div>
+    <div class="controle-listing">
+      <select class="form-select" [(ngModel)]="controleItems" (change)="selectControle()" >
+        <option value="all">Choisir un contrôle</option>
+        <option *ngFor="let item of ListControles" value="{{item.controle_id}}">{{item.controle_name}}</option>
+      </select>
+    </div>
+    <div class="card-body">
+
+      <p-table 
+                [value]="ListTests" 
+                [tableStyle]="{ 'min-width': '50rem' }"
+                [paginator]="true"
+                [rows]="10"
+                #dt 
+                [globalFilterFields]="['test_name','test_index_name','controle_name','description']" 
+                ngClass="tablesupback"
+                styleClass=""
+                [loading]="loading"
+                >
+                    <ng-template pTemplate="header">
+                        <tr>
+                          <th scope="col">ID</th>
+                          <th scope="col">Nom du test</th>
+                          <th scope="col">Test/Controle</th>
+                          <th scope="col">Contrôle</th>
+                          <th scope="col">Description</th>
+                          <th scope="col">Actions</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-item>
+                      <tr>
+                        <td>{{ item.id }}</td>
+            <td>{{ item.test_name }}</td>
+            <td>{{ item.test_index_name }}</td>
+            <td>{{ item.controle_name }}</td>
+            <td>{{ item.description }}</td>
+            <td>
+              <span *ngIf="userService.canEditATest()">
+                <img
+                class="pointer"
+                (click)="goToEditTest(item)"
+                style="height: 18px; width: 18px; vertical-align: baseline; margin-right: 5px;"
+                src="./assets/img/pencil.png"
+                alt=""
+                srcset=""
+              />
+              </span>
+              <span *ngIf="userService.canDeleteATest()">
+                <i
+                [swal]="{
+                  title: 'Confirmation',
+                  text: 'Etes-vous sûr de vouloir suppimer le test '+item.test_name+' ',
+                  showCancelButton: true
+                }"
+                (confirm)="onRemoveRule(item.id)"
+                class="icon-delete pointer" style=" width: 25px; display: inline-block !important;"
+              >
+              </i>
+              </span>
+              
+             </td>
+
+                        
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="6"  style="text-align: center">Pas de données.</td>
+                          </tr>
+                    </ng-template>
+                </p-table>
+
+    </div>
+  </div>
+  

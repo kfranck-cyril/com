@@ -1,0 +1,41 @@
+[
+    {
+        "rejeu_id":1,
+        "controle_id":3,
+        "controle_name":"Random fixe",
+        "controle_date":"19/09/2023",
+        "resultats_rejeu_tests":[
+            {
+                "label":"Le nombre de numéros avec un écart > 10 000",
+                "old_value":233,
+                "new_value":233
+            },
+            {
+                "label":"La somme de tous les reliquats",
+                "old_value":233,
+                "new_value":233
+            },
+            {
+                "label":"Le nombre de numéros avec un écart > 10 000",
+                "old_value":233,
+                "new_value":233
+            },
+            {
+                "label":"La somme de tous les reliquats",
+                "old_value":233,
+                "new_value":233
+            },
+            {
+                "label":"La somme de tous les reliquats",
+                "old_value":233,
+                "new_value":233
+            },
+            {
+                "label":"La somme de tous les reliquats",
+                "old_value":233,
+                "new_value":233
+            }
+        ],
+        "accepted":false
+    }
+]

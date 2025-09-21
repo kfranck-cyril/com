@@ -1,0 +1,42 @@
+[
+    {  
+                            "controle_id":1,
+                            "controle_name":"Random fixe",
+                            "reference":"00/85",
+                            "mise_a_jour":"12/05/2023",
+                            "number_tests":6,
+                            "number_test_failed":2,
+                            "number_test_success":4,
+                            "frequence":"day | week | month",
+                            "description":"Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+                            "resultats_tests": [
+           {
+                                          "test_id":1,
+                                          "test_output": [
+                                             {"label":"Le nombre de numéros avec un écart > 10 000", "value": 340},
+                                             {"label":"La somme de tous les reliquats", "value": 340}
+                                            ],
+                                           "test_status":"failed"
+                                       },
+                                       {
+                                        "test_id":1,
+                                        "test_output": [
+                                           {"label":"Le nombre de numéros avec un écart > 10 000", "value": 340},
+                                           {"label":"La somme de tous les reliquats", "value": 340}
+                                          ],
+                                         "test_status":"failed"
+                                     },
+          {
+                                          "test_id":2,
+                                          "test_output": [
+                                             {"label":"Le nombre de numéros avec un écart > 10 000", "value": 340},
+                                             {"label":"La somme de tous les reliquats", "value": 340},
+                                             {"label":"La somme de tous les reliquats", "value": 340}
+                                            ],
+                                           "test_status":"success"
+                                       }
+                               ]
+       
+    } 
+   
+]

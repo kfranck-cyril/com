@@ -1,0 +1,116 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+
+<div class="container-fluid">
+  <div class="card">
+    <div class="d-flex bd-highligh">
+        <div class="form-group form-inline p-2 flex-grow-1 bd-highlight">
+            Rechercher: <input class="form-control ml-2" type="text" [(ngModel)]="service._searchTerm" name="searchTerm"/>
+            <div  *ngIf="service._loading | async" class="spinner-border" role="status">
+              <span class="sr-only">Chargement...</span>
+            </div>
+      <span class="ml-3" *ngIf="service._loading | async">Chargement...</span>
+          </div>
+          <div class="p-2 bd-highlight">
+        
+            <a  *ngIf="userService.canViewAnAdditionalDataSourceMenu()"  (click)="redirectToEnrichmentDataSource()" class="btn btn-primary mr-1">Enrichissement</a>
+            <a *ngIf="userService.canAddANewDataSource()"  (click)="redirectToAddDataSourceDataBase()" class="btn btn-primary ">Ajouter une nouvelle connexion</a>
+
+
+          </div>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+          <caption></caption>
+            <thead>
+            <tr>
+              <th scope="col">Nom de connexion</th>
+              <th scope="col">Description</th>
+              <th scope="col">Type BD</th>
+              <th scope="col">DB Name</th>
+              <th scope="col">Host</th>
+              <th scope="col">Port</th>
+              <th scope="col">User</th>
+              <th scope="col">Password</th>
+              <th *ngIf="userService.canDeleteANeverUsedDataSource()" scope="col"></th>
+            </tr>
+            </thead>
+            <tbody>
+
+              <tr *ngFor="let dataSourceResult of dataSourceResults$ | async">
+
+                <td>
+                  <ngb-highlight [result]="dataSourceResult.name"
+                            [term]="service._searchTerm"></ngb-highlight>
+                </td>
+
+                <td>
+                  {{dataSourceResult.description}}
+                </td>
+                <td>
+                  {{dataSourceResult.params.dbtype}}
+                </td>
+                <td>
+                  {{dataSourceResult.params.dbname}}
+                </td>
+                <td>
+                  {{dataSourceResult.params.host}}
+                </td>
+                <td>
+                  {{dataSourceResult.params.port}}
+                </td>
+                <td>
+                  {{dataSourceResult.params.user}}
+                </td>
+                <td>
+                  <span *ngIf="show_true_password">{{dataSourceResult.params.password}}</span>
+                  <span *ngIf="show_default_password">********</span>
+                  <a (click)="onHideShowPassword()" style="cursor: pointer;margin-left: 10px;">
+                    <i class="pi pi-eye" *ngIf="!show_default_password"></i>
+                    <i class="pi pi-eye-slash" *ngIf="show_default_password"></i>
+                  </a>
+                </td>
+                
+                  <td *ngIf="userService.canDeleteANeverUsedDataSource()">
+
+           
+
+                    <i [swal]="{ title: 'Confirmation', 
+                    text:'Etes-vous sûr de vouloir supprimer cet élément ?', 
+                   showCancelButton: true }"
+                    (confirm)="removeDataSource(dataSourceResult.id)"
+                 class="icon-delete pointer"> </i>
+                </td>
+                
+              </tr>
+                          
+            </tbody>
+          </table>
+          <div class="d-flex justify-content-between p-2">
+            <ngb-pagination [collectionSize]="(total | async)!" [(page)]="service._page"
+                [pageSize]="service._pageSize">
+            </ngb-pagination>
+
+            <select class="custom-select" style="width: auto" name="pageSize" [(ngModel)]="service._pageSize">
+                <option [ngValue]="2">2 éléments page</option>
+                <option [ngValue]="4">4 éléments par page</option>
+                <option [ngValue]="6">6 éléments par page</option>
+            </select>
+        </div>
+    </div>
+
+  </div>
+
+
+  <swal
+  #successSwal
+  title="Success"
+  text="Element supprimé avec success"
+  icon="success">
+</swal>
+</div>
+
+
+
+
+
+

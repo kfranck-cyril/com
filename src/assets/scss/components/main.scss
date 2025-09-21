@@ -1,0 +1,169 @@
+body { height: 100%; background-color: #fafafa !important;}
+.card {
+  margin: 20px;
+}
+.pointer {
+  cursor: pointer;
+}
+i {
+  font-size: 20px;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-block;
+  fill: currentColor;
+  height: 24px;
+  width: 24px;
+}
+.nav-link span {
+  padding-top: 5px;
+  display: inline-block;
+  font-weight: bold;
+  font-size: 14px;
+  padding-left: 6px;
+}
+.card-title {
+  margin-bottom: 2rem !important;
+  color: $orange;
+}
+.page-item
+{
+  cursor: pointer;
+  a > span {
+    display: none;
+  }
+}
+.align-center {
+  text-align: center;
+}
+.pull-right {
+  float: right;
+}
+.pull-left {
+  float: left;
+}
+.m-r-10 {
+  margin-right: 10px;
+}
+.table img, .table svg, .table [class^=svg-], .table [class^=icon-], .table [class*=" icon-"] {
+  font-size: 1.4rem !important;
+}
+/**SweetAlert**/
+.swal2-html-container {
+  .alert-img {
+    max-width: 80px;
+  }
+}
+text.highcharts-credits {
+  display: none;
+}
+/**End SweetAlert**/
+.iframe-container {
+  overflow: hidden;
+  /* 16:9 aspect ratio */
+  padding-top: 48.25%;
+  position: relative;
+}
+@media only screen and (min-height: 800px) {
+  .iframe-container {
+    padding-top: 56.25%;
+  }
+}
+.iframe-container iframe {
+  border: 0;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.ngx-pagination .current{
+  background: $orange !important;
+}
+.navbar-expand-md > .container-fluid {
+  width: 100% !important;
+  //margin-left: 15px;
+}
+
+.highcharts-menu-item:nth-child(3){
+  display: none;
+}
+@media (min-width: 1024px){
+.col-lg-2.widgetBloc {
+  flex: 0 0 20%;
+  max-width: 20%;
+}
+}
+.widgetBloc{
+  .order-card {
+    color: #fff;
+  }
+  .card {
+    margin: 0;
+    border-radius: 5px;
+    -webkit-box-shadow: 0 1px 2.94px 0.06px rgba(4,26,55,0.16);
+    box-shadow: 0 1px 2.94px 0.06px rgba(4,26,55,0.16);
+    border: none;
+    -webkit-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+    height: 150px;
+  }
+  .bg-c-blue {
+    background: rgb(75,180,230);
+  }
+
+  .bg-c-green {
+    background: rgb(80,190,135);
+  }
+
+  .bg-c-yellow {
+    background: rgb(225,102,0);
+  }
+
+  .bg-c-pink {
+    background: rgb(145,100,205);
+  }
+  .card .card-block {
+    padding: 16px;
+    span {
+      font-size: .9rem;
+      line-height: 1.1rem;
+      margin-left: 4px;
+    }
+  }
+
+  .order-card i {
+    font-size: 26px;
+  }
+
+  .f-left {
+    float: left;
+  }
+
+  .f-right {
+    float: right;
+  }
+  .download{
+    font-size: 23px !important;
+    margin-top: 4px;
+    margin-right: 5px;
+    cursor: pointer;
+    color: white;
+    :hover{
+      color: white;
+    }
+  }
+
+}
+.dashboardStatistique {
+.col-lg-4, .col-lg-6{
+  margin: 20px 0px!important;
+}
+  .card{
+    margin: 0px 0px!important;
+    height: 100%;
+  }
+
+}
+.btn .is-active{
+  background: $orange !important;
+}

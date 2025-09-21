@@ -1,0 +1,36 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+<div class="container-fluid">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a routerLink="/candle/rejouer-controle">Rejouer un contrôle</a></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Comparer les jeux de données 
+          </li>
+        </ol>
+      </nav>
+    <div *ngFor="let rr of resultatsRejeu">
+        <div class="rejeu-resultats-tests-wrapper-header mb-4 mt-4"><a href="#"><span class="icon-download3"></span> Contrôle {{rr.controle_name}} du {{rr.controle_date}}</a> | N° du rejeu : {{rr.rejeu_id}}</div>
+        <table class="table mt-2 table-hover">
+          <caption></caption>
+            <thead class="bg-secondary">
+                <tr>                  
+                  <th scope="col">Sorties</th>
+                  <th scope="col">Anciennes valeurs</th>
+                  <th scope="col">Nouvelles valeurs</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of rr.resultats_rejeu_tests">
+                    <td>{{item.label}}</td>
+                    <td>{{item.old_value}}</td>
+                    <td>{{item.new_value}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="text-align:right" class="mt-4">
+            <button type="button" class="btn btn-secondary mr-4" (click)="back_to_rejeu()">Annuler</button>
+            <button type="button" class="btn btn-primary" (click)="update_rejeu()">Mettre à jour</button>
+        </div>
+    </div>
+    
+</div>

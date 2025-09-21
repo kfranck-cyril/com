@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: angular-app-deployment
+  namespace: random-frontend
+  labels:
+    app: random-front
+spec:
+  replicas: 2  # Number of desired replicas (you can adjust this based on your needs)
+  selector:
+    matchLabels:
+      app: random-front
+  template:
+    metadata:
+      labels:
+        app: random-front
+    spec:
+      containers:
+        - name: random-front
+          image: harbor-registry.ocitnetad.ci/random/random_frontend  # Replace with your Docker registry URL and image name
+          ports:
+            - containerPort: 8082  # The port your app listens on

@@ -1,0 +1,298 @@
+
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+  <div class="card-header">
+    <div class="d-flex">
+      Colonnes calculées
+
+    </div>
+  </div>
+  <div class="card-body">
+ 
+   
+    <div  class="mt-3">
+
+      <form  [formGroup]="formCalculateField"
+      (ngSubmit)="onSubmitCalculateField()">
+        <div class="row  d-flex justify-content-start mb-2">
+          <div class="col-1 d-flex">
+            <button
+            *ngIf="userService.canAddComputedFieldToDataSourceOnProductLine()"
+            type="submit"
+            class="btn btn-primary mt-1"
+          >
+            Créer
+          </button>
+        </div>
+     
+          <div class="col-1 d-flex justify-content-start align-self-center">
+            <p-inputSwitch  (onChange)="onChangeStatut($event)"  formControlName="checked"></p-inputSwitch>
+          </div>
+          <div
+          *ngIf="loaderPost"
+          class="spinner-border"
+          role="status"
+        >
+          <span class="sr-only">Chargement...</span>
+        </div>
+       
+        </div>
+  
+   
+        <div class="row">
+          <div class="col-2">
+            <div class="form-group">
+              <label for="exampleFormControlSelect1">Alias</label>
+              <input
+              type="text"
+              formControlName="alias"
+          
+              class="form-control"
+              id="nom"
+              placeholder=""
+            />
+             
+            </div>
+          </div>
+          <div class="col-2">
+            <div class="form-group">
+              <label for="exampleFormControlSelect1">Fonction</label>
+              <select
+                formControlName="function_field_1"
+                class="custom-select"
+                id="exampleFormControlSelect1"
+              >
+                <option value="SUM">SUM</option>
+                <option value="AVG">AVG</option>
+                <option value="COUNT">COUNT</option>
+                <option value="MIN">MIN</option>
+                <option value="MAX">MAX</option>
+                <option value="CONCAT">CONCAT</option>
+                <option value="SUBSTRING">SUBSTRING</option>
+                <option value="LENGTH">LENGTH</option>
+                <option value="UPPER">UPPER</option>
+                <option value="LOWER">LOWER</option>
+                <option value="CURRENT_DATE">CURRENT_DATE</option>
+                <option value="YEAR">YEAR</option>
+                <option value="MONTH">MONTH</option>
+                <option value="ABS">ABS</option>
+                <option value="ROUND">ROUND</option>
+                <option value="FLOOR">FLOOR</option>
+                <option value="CAST">CAST</option>
+                <option value="TO_CHAR">TO_CHAR</option>
+                <option value="TO_DATE">TO_DATE</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-2">
+            <div class="form-group">
+              <label for="exampleFormControlSelect1">Champ</label>
+              <select
+                formControlName="field_1"
+                class="custom-select"
+                id="exampleFormControlSelect1"
+              >
+                <option
+                  *ngFor="let property of selectPropertyDetails"
+                  [value]="property.label"
+                >
+                  {{ property.label }}
+                </option>
+              </select>
+            </div>
+          </div>
+          <div class="col-2">
+            <div class="form-group">
+              <label for="exampleFormControlSelect1">Operateur</label>
+              <select
+                formControlName="operateur"
+                class="custom-select"
+                id="exampleFormControlSelect1"
+              >
+              <option value="*">*</option>
+              <option value="+">+</option>
+              <option value="-">-</option>
+              <option value="/">/</option>  
+              <option value="//">//</option>  
+              </select>
+            </div>
+          </div>
+  
+          <ng-container *ngIf="checked==true">
+          
+            <div class="col-2">
+              <div class="form-group">
+                <label for="exampleFormControlSelect1">Fonction</label>
+                <select
+                  formControlName="function_field_2"
+                  class="custom-select"
+                  id="exampleFormControlSelect1"
+                >
+                  <option value="SUM">SUM</option>
+                  <option value="AVG">AVG</option>
+                  <option value="COUNT">COUNT</option>
+                  <option value="COUNT DISTINCT">COUNT DISTINCT</option>
+                  <option value="MIN">MIN</option>
+                  <option value="MAX">MAX</option>
+                  <option value="CONCAT">CONCAT</option>
+                  <option value="SUBSTRING">SUBSTRING</option>
+                  <option value="LENGTH">LENGTH</option>
+                  <option value="UPPER">UPPER</option>
+                  <option value="LOWER">LOWER</option>
+                  <option value="CURRENT_DATE">CURRENT_DATE</option>
+                  <option value="YEAR">YEAR</option>
+                  <option value="MONTH">MONTH</option>
+                  <option value="ABS">ABS</option>
+                  <option value="ROUND">ROUND</option>
+                  <option value="FLOOR">FLOOR</option>
+                  <option value="CAST">CAST</option>
+                  <option value="TO_CHAR">TO_CHAR</option>
+                  <option value="TO_DATE">TO_DATE</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-2">
+              <div class="form-group">
+                <label for="exampleFormControlSelect1">Champ</label>
+                <select
+                 
+                  formControlName="field_2"
+                  class="custom-select"
+                  id="exampleFormControlSelect1"
+                >
+                  <option
+                    *ngFor="let property of selectPropertyDetails"
+                    [value]="property.label"
+                  >
+                    {{ property.label }}
+                  </option>
+                </select>
+               
+              </div>
+             
+            </div>
+
+          </ng-container>
+          <ng-container *ngIf="checked==false">
+          
+            <div class="col-2">
+              <div class="form-group">
+                <label for="exampleFormControlSelect1">Valeur</label>
+                <input
+                type="text"
+                formControlName="field_input"
+                class="form-control"
+                id="nom"
+                placeholder=""
+              />
+
+
+               
+              </div>
+             
+            </div>
+
+       
+
+    
+          </ng-container>
+        </div>
+       
+      </form>
+     
+   
+ 
+        
+     
+    </div>
+
+  
+
+
+    
+    <div class="row" *ngIf="showError">
+      <div class="col-12">
+        <div class="alert alert-danger" role="alert">
+          <span class="alert-icon"><span class="sr-only">Alert</span></span>
+          <p>{{error}}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="row">
+  
+        <div class="col-12">
+          <table class="table table-striped">
+            <caption></caption>
+            <thead>
+              <tr>
+                <th scope="col">Alias</th>
+                <th scope="col">Fonction champ 1</th>
+                <th scope="col">Champ 1</th>
+                <th scope="col">Operateur</th>
+                <th scope="col">Fonction champ 2</th>
+                <th scope="col">Champ 2</th>
+                <th   *ngIf="userService.canDeleteComputedFieldToDataSourceOnANeverUsedProductLine()" scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="dataCalculateFields != undefined">
+              <tr
+                *ngFor="
+                  let dataCalculateField of dataCalculateFields
+                "
+              >
+                <td>
+                  {{ dataCalculateField.params.alias }}
+                </td>
+                <td>
+                  {{ dataCalculateField.params.function_field_1 }}
+                </td>
+                <td>
+                  {{ dataCalculateField.params.field_1 }}
+                </td>
+                <td>
+                  {{
+                    dataCalculateField.params.operateur
+                  }}
+                </td>
+                <td>
+                  {{
+                    dataCalculateField.params.function_field_2
+                  }}
+                </td>
+                <td>
+                    {{
+                      dataCalculateField.params.field_2
+                    }}
+                  </td>
+            
+                <td  *ngIf="userService.canDeleteComputedFieldToDataSourceOnANeverUsedProductLine()" >
+                  <i
+                 
+                    [swal]="{
+                      title: 'Confirmation',
+                      text: 'Etes-vous sûr de vouloir supprimer cet élément ?',
+                      showCancelButton: true
+                    }"
+                    (confirm)="
+                    onRemoveCalculateField(
+                        dataCalculateField.id
+                      )
+                    "
+                    class="icon-delete pointer"
+                  >
+                  </i>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  </div>
+</div>
+    </div>
+</div>

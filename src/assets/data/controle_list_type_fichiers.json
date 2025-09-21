@@ -1,0 +1,22 @@
+[
+    {
+        "filetype_id":1,
+        "filetype_name":"Liste des grades Random",
+        "filetype_controle":1
+    },
+    {
+        "filetype_id":2,
+        "filetype_name":"Liste des minifranchises/nomades",
+        "filetype_controle":1
+    },
+    {
+        "filetype_id":3,
+        "filetype_name":"Objectifs des PDV à charger sur l’interface",
+        "filetype_controle":1
+    },
+    {
+        "filetype_id":4,
+        "filetype_name":"Liste des grades avec le solde maximum autorisé",
+        "filetype_controle":1
+    } 
+]

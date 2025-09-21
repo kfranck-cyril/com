@@ -1,0 +1,92 @@
+<app-random-title-page [code_module]="code_module" [title_page]="title_page" [name_module]="name_module"></app-random-title-page>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-8">
+            <div class="row">
+                <div class="col-3">
+                    <div class="p-2 bg-secondary border border-secondary d-flex flex-row justify-content-around ">
+                        <div class="section-kpi d-flex flex-column align-items-center">
+                             <div style="font-size: 11px; color: white; text-align: center;" class="font-weight-bold">
+                              Performance globale  <br>
+                              <span class="text-primary" style="font-size: 3em;"> {{performHomologationUsers$ | async}} %</span>  
+                             </div>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="section-kpi-perfglob">
+                          <div class="section-kpi-perfglob-full"></div>
+                          <div class="section-kpi-perfglob-used color-green" [style.width.%]="(performHomologationUsers$ | async)">&nbsp;</div>
+                        </div>
+                      </div>
+                </div>
+                
+                <div class="col-9">
+                  <form [formGroup]="filterHomologationForm" (ngSubmit)="filter()">
+                    <div class="p-2 bg-secondary border border-secondary justify-content-around ">
+                        <div  class="row ">
+                          
+                          <div class="col-4">
+                            <div class="input-group">
+ 
+                                    <input type="date" class="form-control" placeholder="yyyy-mm-dd"
+                                     name="dp" formControlName="startDatePicker">
+                            </div>
+                            </div>
+                          <div class="col-4">
+                            <div class="input-group">
+                                <input type="date" class="form-control" placeholder="yyyy-mm-dd"
+                                     name="dp" formControlName="endDatePicker">
+                                
+                            </div>
+                          </div>
+                          <div class="col-4">
+                            <button type="submit" style="width: 100%;display: block;" class="btn btn-primary btn-inverse">Filtrer</button>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-4">
+                            <div  style="margin-top: 10px;">
+                                <select (change)="onSelectChange($event)" class="custom-select mr-1" id="dbtype"  formControlName="selectComplianceCriteria">
+                                    <option  *ngFor="let critere of dropdown_value" [value]="critere.code">{{critere.label}}</option>
+                                </select>
+                            </div>
+                          </div>
+                          <div class="col-8">
+                            <div style="margin-top: 10px;">
+                              <input class="form-control mr-1" formControlName="searchInput" name="searchInput"
+                              pInputText 
+                              type="text" 
+                              placeholder="Rechercher" />
+                            </div>
+                          </div>
+                          
+                          
+                        </div>
+                        
+                      </div>
+                    </form>
+                </div>
+            </div><br>
+          
+            
+            
+            <app-table-data 
+              [itemHomologationUsers$]="homologationUsers$" 
+              [itemLoaderHomologationUser$]="loaderHomologationUser$"
+              [itemTotalHomologationUsers$]="totalHomologationUsers$"
+              (detailUser)="selectUser($event)"
+              [itemSelectedDataHomologation]="selectedDataHomologation"
+              (load)="loadHomologationUser($event)"
+              (actionUser)="updateData( $event)"
+            ></app-table-data>
+        </div>
+        <div style="background-color: #eee;" class="col-4">
+            <app-detail 
+            [itemGetFileUls$]="getFileUls$"
+              [itemHomologationModel]="homologationModel"
+              (viewImage)="show($event)"
+            ></app-detail>
+
+        </div>
+    </div>
+</div>
